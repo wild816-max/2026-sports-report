@@ -1,2 +1,9 @@
-# 2026-sports-report
-2026-2027 Personal Sports Analytics Dashboard, 10K Roadmap &amp; Training Plan
+# 2026–2027 運動全記錄 · 10K 進階目標與訓練課表
+
+個人運動數據視覺化儀表板（涵蓋划船、路跑、越野跑與行山），包含：
+- 📊 2026–2027 累計統計 KPI 與年度運動足跡熱力圖
+- 📈 月度堆疊趨勢圖、運動項目佔比與路跑配速×心率演進圖
+- 🎯 10 公里進階目標路線圖（2027 上半年 SUB 50 → 2028 上半年 SUB 45 → 40 歲前 SUB 40）
+- 📅 2027 年 1 月份四練課表（Easy / Interval / Tempo / LSD）與互動式打卡進度
+
+🌐 **線上觀看**：https://wild816-max.github.io/2026-sports-report/
