@@ -695,7 +695,7 @@ html_template = r"""<!DOCTYPE html>
 
     <!-- Latest Session Highlight Banner -->
     <div class="update-banner">
-      🆕 <strong>1/1/2027 元旦 Tempo 課表（共 6.33 km）</strong>：熱身 1.27 km (6:05/km) → <strong>主課表 4.05 km @ 5:02/km（平均心率僅 149 bpm、步頻 179 spm、有氧效率創全年新高！）</strong> → 緩和 1.01 km (7:38/km)。距離 <strong>SUB 50</strong> 只差臨門一腳！
+      🆕 <strong>1/1/2027 元旦 Tempo 課表（共 6.33 km）</strong>：熱身 1.27 km (6:05/km) → <strong>主課表 4.05 km @ 5:02/km（步頻 179 spm、步幅 1.11 m｜手錶記錄 149 bpm，因 16–19°C 低溫光學心率可能偏低，實感約 Z3–Z4）</strong> → 緩和 1.01 km (7:38/km)。配速與步頻極穩，正式啟動 8 週 <strong>SUB 50</strong> 課表！
     </div>
 
     <!-- Running KPI Cards -->
@@ -732,8 +732,8 @@ html_template = r"""<!DOCTYPE html>
             <div class="goal-bar" style="width: 84%; background: linear-gradient(90deg, #2dd4bf, #38bdf8);"></div>
           </div>
           <div class="goal-note">
-            <strong>目前進度：極接近達標（~84%）</strong><br/>
-            1/1 已能用 149 bpm 穩跑 4.05 km @ 5:02/km。只要將 5:00/km 續航力延伸至 8–10 km，並維持每週 28–35 km，預計 2027 年 3–4 月即可破 50！
+            <strong>目前進度：進入衝刺期（~84%）</strong><br/>
+            1/1 已穩定跑出 4.05 km @ 5:02/km（步頻 179 spm）。透過 8 週專項課表把 5:00/km 續航延伸至 10 km，目標 21/2 順利破 50！
           </div>
         </div>
 
@@ -764,26 +764,38 @@ html_template = r"""<!DOCTYPE html>
         </div>
       </div>
 
-      <div class="zones-grid">
-        <div class="zone-pill" style="--z-color: var(--accent-green)">
-          <h4>🟢 Easy / LSD（Zone 2 有氧打底）</h4>
-          <div class="z-val">6:30 – 7:20 /km · 130–145 bpm</div>
-          <p>能順暢講完整句子的配速；千萬別跑太快，專心建立有氧引擎。</p>
+      <!-- Official Garmin HRR% 5-Zone Reference -->
+      <div style="margin-top:16px; padding-top:16px; border-top:1px dashed var(--border);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+          <div style="font-size:14px; font-weight:700;">⌚ 個人 Garmin 心率區間（HRR % 儲備心率法）</div>
+          <div style="font-size:12.5px; color:var(--text-muted);">靜止心率 <strong>54 bpm</strong> ｜ 最大心率 <strong>188 bpm</strong> ｜ 冬天低溫請以「配速＋體感」輔助，避免光學心率低估</div>
         </div>
-        <div class="zone-pill" style="--z-color: var(--accent-trail)">
-          <h4>🟠 Tempo（節奏跑 / 乳酸閾值）</h4>
-          <div class="z-val">4:55 – 5:05 /km · 152–166 bpm</div>
-          <p>略微吃力但可控的 SUB 50 目標配速感，逐步拉長連續距離（4→6 km）。</p>
-        </div>
-        <div class="zone-pill" style="--z-color: var(--accent-hr)">
-          <h4>🔴 Interval（間歇跑 / VO2max）</h4>
-          <div class="z-val">4:10 – 4:30 /km · 172–186 bpm</div>
-          <p>400m 可跑 4:05–4:15/km；800m–1000m 控制在 4:20–4:30/km。</p>
-        </div>
-        <div class="zone-pill" style="--z-color: var(--accent-run)">
-          <h4>🔵 熱身 & 緩和（每次強度課必做）</h4>
-          <div class="z-val">1–1.5 km @ 6:15–7:30 /km</div>
-          <p>延續 1/1 優秀的「熱身＋主課表＋緩和」三段式結構，預防受傷。</p>
+        <div class="zones-grid" style="padding-top:0; border-top:none; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));">
+          <div class="zone-pill" style="--z-color: #94a3b8">
+            <h4>⚪ Z1 恢復（50–60% HRR）</h4>
+            <div class="z-val">121 – 134 bpm</div>
+            <p>熱身、緩和、極輕鬆恢復跑。</p>
+          </div>
+          <div class="zone-pill" style="--z-color: var(--accent-green)">
+            <h4>🟢 Z2 有氧打底（60–70% HRR）</h4>
+            <div class="z-val">134 – 148 bpm</div>
+            <p><strong>Easy / LSD</strong>｜6:30–7:20/km（搭配講話測試）。</p>
+          </div>
+          <div class="zone-pill" style="--z-color: var(--accent-run)">
+            <h4>🔵 Z3 有氧節奏（70–80% HRR）</h4>
+            <div class="z-val">148 – 161 bpm</div>
+            <p>馬拉松配速感、Tempo 前段過渡區。</p>
+          </div>
+          <div class="zone-pill" style="--z-color: var(--accent-trail)">
+            <h4>🟠 Z4 乳酸閾值（80–90% HRR）</h4>
+            <div class="z-val">161 – 175 bpm</div>
+            <p><strong>Tempo / 10K 實戰</strong>｜4:55–5:05/km。</p>
+          </div>
+          <div class="zone-pill" style="--z-color: var(--accent-hr)">
+            <h4>🔴 Z5 最大攝氧（90–100% HRR）</h4>
+            <div class="z-val">175 – 188 bpm</div>
+            <p><strong>Interval 間歇</strong>｜4:15–4:45/km（配速為主）。</p>
+          </div>
         </div>
       </div>
     </section>
@@ -881,9 +893,9 @@ html_template = r"""<!DOCTYPE html>
           <div class="pb-meta">18/11/2026 · 2.04 km · 步頻 182 spm（23/12 另跑 4.01 km @ 4:08/km）</div>
         </div>
         <div class="pb-card">
-          <div class="pb-tag" style="color:var(--accent-green)">💎 最佳有氧效率 Tempo</div>
-          <div class="pb-val">5:02 <span style="font-size:14px;font-weight:600">/km @ 149 bpm</span></div>
-          <div class="pb-meta">1/1/2027 · 4.05 km · 效率指數 1.33 · 步頻 179 spm · 步幅 1.11 m</div>
+          <div class="pb-tag" style="color:var(--accent-green)">💎 最佳結構化 Tempo</div>
+          <div class="pb-val">5:02 <span style="font-size:14px;font-weight:600">/km (4.05 km)</span></div>
+          <div class="pb-meta">1/1/2027 · 步頻 179 spm · 步幅 1.11 m（錶記 149 bpm，冷天實感約 Z3–Z4）</div>
         </div>
         <div class="pb-card" style="border-color:rgba(250,204,21,0.45); background:linear-gradient(155deg, rgba(250,204,21,0.10), var(--bg-subtle) 65%);">
           <div class="pb-tag" style="color:var(--accent-gold)">🏅 10K 賽事 PB（依均速推算）</div>
@@ -901,9 +913,9 @@ html_template = r"""<!DOCTYPE html>
           <div class="pb-meta">18/11/2026（1/1 Tempo 亦達 179 spm，跑步經濟性優秀）</div>
         </div>
         <div class="pb-card">
-          <div class="pb-tag" style="color:var(--accent-hr)">❤️ 實測最高心率</div>
-          <div class="pb-val">197 <span style="font-size:14px;font-weight:600">bpm</span></div>
-          <div class="pb-meta">10/10/2026 10:27 · 2.60 km（高溫 29–31°C，作為心率區間上限參考）</div>
+          <div class="pb-tag" style="color:var(--accent-hr)">❤️ Garmin HRR% 心率設定</div>
+          <div class="pb-val">54 / 188 <span style="font-size:14px;font-weight:600">bpm</span></div>
+          <div class="pb-meta">靜止心率 54 · 最大心率 188（Z2: 134–148｜Z4: 161–175）</div>
         </div>
       </div>
     </section>
@@ -1073,10 +1085,10 @@ html_template = r"""<!DOCTYPE html>
           <div class="kpi-value">${fmtPace(fastestMain.pace_sec).replace('/km','')}<span class="kpi-unit">/km</span></div>
           <div class="kpi-sub">${fmtDM(fastestMain.date, true)} · ${fastestMain.dist_km.toFixed(2)} km（23/12 4k @ 4:08）</div>
         </div>
-        <div class="kpi-card" style="--kpi-color: var(--accent-gold)">
-          <div class="kpi-label">最新有氧效率 <span>🚀</span></div>
-          <div class="kpi-value">1.33<span class="kpi-unit">m/拍</span></div>
-          <div class="kpi-sub">1/1 Tempo 5:02/km @ 149 bpm（心肺效率新高）</div>
+        <div class="kpi-card" style="--kpi-color: var(--accent-green)">
+          <div class="kpi-label">Garmin HRR% 基準 <span>⌚</span></div>
+          <div class="kpi-value">54 / 188<span class="kpi-unit">bpm</span></div>
+          <div class="kpi-sub">Z2: 134–148 ｜ Z3: 148–161 ｜ Z4: 161–175</div>
         </div>
       `;
     }
@@ -1140,10 +1152,10 @@ html_template = r"""<!DOCTYPE html>
         title: "Week 1（28/12 – 3/1）建立基準週",
         focus: "本週已順利完成 Easy、Interval、Tempo 三課，星期日 3/1 以 Zone 2 完成 10K LSD 收官",
         items: [
-          { id: "w1-1229", date: "29/12 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 1, workout: "輕鬆跑（純 Zone 2 有氧打底）", target: "實測 7:09–7:56/km · HR 124–132 bpm（已完成！）" },
+          { id: "w1-1229", date: "29/12 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 1, workout: "輕鬆跑（Z1–Z2 有氧打底）", target: "實測 7:09–7:56/km · HR 124–132 bpm（已完成！）" },
           { id: "w1-1230", date: "30/12 (三)", type: "Interval", pill: "pill-interval", optKey: "interval", defaultIdx: 3, workout: "熱身 0.98k ＋ 間歇主課表 5.06k（移動時間 22:34）", target: "實測最高速 29.4 km/h（已完成！）" },
-          { id: "w1-0101", date: "1/1 (五)", type: "Tempo", pill: "pill-tempo", optKey: "tempo", defaultIdx: 2, workout: "熱身 1.27k ＋ Tempo 主課表 ＋ 緩和 1.01k", target: "實測 5:02/km · HR 149 bpm（已完成！）" },
-          { id: "w1-0103", date: "3/1 (日)", type: "LSD", pill: "pill-lsd", optKey: "lsd", defaultIdx: 1, workout: "Zone 2 有氧長距離（平路為主，專注穩心率）", target: "6:45–7:20/km · HR 132–145 bpm" }
+          { id: "w1-0101", date: "1/1 (五)", type: "Tempo", pill: "pill-tempo", optKey: "tempo", defaultIdx: 2, workout: "熱身 1.27k ＋ Tempo 主課表 ＋ 緩和 1.01k", target: "實測 5:02/km · 錶記 149 bpm（冷天實感 Z3–Z4 · 已完成！）" },
+          { id: "w1-0103", date: "3/1 (日)", type: "LSD", pill: "pill-lsd", optKey: "lsd", defaultIdx: 1, workout: "Zone 2 有氧長距離（平路為主，搭配講話測試）", target: "Z2: 134–148 bpm · 6:45–7:20/km" }
         ]
       },
       {
@@ -1151,10 +1163,10 @@ html_template = r"""<!DOCTYPE html>
         title: "Week 2（4/1 – 10/1）穩步加量週（+12%）",
         focus: "400m 間歇拉至 8 趟建立速度肌耐力；Tempo 推進至 4.5 km、LSD 增至 11 km",
         items: [
-          { id: "w2-0105", date: "5/1 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 3, workout: "輕鬆恢復跑（純 Zone 2，放鬆雙腿）", target: "6:45–7:25/km · HR 130–143 bpm" },
-          { id: "w2-0106", date: "6/1 (三)", type: "Interval", pill: "pill-interval", optKey: "interval", defaultIdx: 4, workout: "熱身 1.5k ＋ 8×400m（組間慢跑/走 200m）＋ 緩和 1k", target: "主課表 4:15–4:25/km · 穩配步頻 180+" },
-          { id: "w2-0108", date: "8/1 (五)", type: "Tempo", pill: "pill-tempo", optKey: "tempo", defaultIdx: 4, workout: "熱身 1.5k ＋ Tempo 4.5 km ＋ 緩和 1k", target: "4:58–5:05/km · HR 152–164 bpm" },
-          { id: "w2-0110", date: "10/1 (日)", type: "LSD", pill: "pill-lsd", optKey: "lsd", defaultIdx: 2, workout: "Zone 2 有氧長距離（維持穩定節奏）", target: "6:40–7:15/km · HR 132–145 bpm" }
+          { id: "w2-0105", date: "5/1 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 3, workout: "輕鬆恢復跑（純 Z2，放鬆雙腿）", target: "Z2: 134–148 bpm · 6:45–7:25/km" },
+          { id: "w2-0106", date: "6/1 (三)", type: "Interval", pill: "pill-interval", optKey: "interval", defaultIdx: 4, workout: "熱身 1.5k ＋ 8×400m（組間慢跑/走 200m）＋ 緩和 1k", target: "4:15–4:25/km · Z4–Z5（165–182 bpm · 配速為主）" },
+          { id: "w2-0108", date: "8/1 (五)", type: "Tempo", pill: "pill-tempo", optKey: "tempo", defaultIdx: 4, workout: "熱身 1.5k ＋ Tempo 4.5 km ＋ 緩和 1k", target: "4:58–5:05/km · Z3上緣–Z4（155–170 bpm）" },
+          { id: "w2-0110", date: "10/1 (日)", type: "LSD", pill: "pill-lsd", optKey: "lsd", defaultIdx: 2, workout: "Zone 2 有氧長距離（維持穩定節奏）", target: "Z2: 134–148 bpm · 6:40–7:15/km" }
         ]
       },
       {
@@ -1162,10 +1174,10 @@ html_template = r"""<!DOCTYPE html>
         title: "Week 3（11/1 – 17/1）有氧推進週（+12%）",
         focus: "間歇升級為 5×800m 強化 VO2max；Tempo 達 5.0 km（半程 SUB 50 配速感）",
         items: [
-          { id: "w3-0112", date: "12/1 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 5, workout: "輕鬆跑 ＋ 4×80m 輕鬆加速跑（Strides）", target: "6:40–7:15/km · HR 130–143 bpm" },
-          { id: "w3-0113", date: "13/1 (三)", type: "Interval", pill: "pill-interval", optKey: "interval", defaultIdx: 6, workout: "熱身 1.5k ＋ 5×800m（組間慢跑 400m / 2分半）＋ 緩和 1.5k", target: "主課表 4:35–4:45/km · 後段不掉速" },
-          { id: "w3-0115", date: "15/1 (五)", type: "Tempo", pill: "pill-tempo", optKey: "tempo", defaultIdx: 5, workout: "熱身 1.5k ＋ Tempo 5.0 km ＋ 緩和 1.5k", target: "4:58–5:02/km · HR 155–166 bpm" },
-          { id: "w3-0117", date: "17/1 (日)", type: "LSD", pill: "pill-lsd", optKey: "lsd", defaultIdx: 3, workout: "Zone 2 長距離推進（建議補水）", target: "6:40–7:15/km · HR 133–146 bpm" }
+          { id: "w3-0112", date: "12/1 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 5, workout: "輕鬆跑 ＋ 4×80m 輕鬆加速跑（Strides）", target: "Z2: 134–148 bpm · 6:40–7:15/km" },
+          { id: "w3-0113", date: "13/1 (三)", type: "Interval", pill: "pill-interval", optKey: "interval", defaultIdx: 6, workout: "熱身 1.5k ＋ 5×800m（組間慢跑 400m / 2分半）＋ 緩和 1.5k", target: "4:35–4:45/km · Z4上緣–Z5（170–182 bpm）" },
+          { id: "w3-0115", date: "15/1 (五)", type: "Tempo", pill: "pill-tempo", optKey: "tempo", defaultIdx: 5, workout: "熱身 1.5k ＋ Tempo 5.0 km ＋ 緩和 1.5k", target: "4:58–5:02/km · Z4（161–172 bpm）" },
+          { id: "w3-0117", date: "17/1 (日)", type: "LSD", pill: "pill-lsd", optKey: "lsd", defaultIdx: 3, workout: "Zone 2 長距離推進（建議補水）", target: "Z2: 134–148 bpm · 6:40–7:15/km" }
         ]
       },
       {
@@ -1173,10 +1185,10 @@ html_template = r"""<!DOCTYPE html>
         title: "Week 4（18/1 – 24/1）減量恢復週 Deload（防傷關鍵！）",
         focus: "絕不能省略！同步降量與降強度，讓肌肉與肌腱修復，把前 3 週訓練轉化為真實體能",
         items: [
-          { id: "w4-0119", date: "19/1 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 2, workout: "輕鬆恢復跑（嚴守低心率，完全放鬆）", target: "6:50–7:30/km · HR 128–140 bpm" },
-          { id: "w4-0120", date: "20/1 (三)", type: "Interval", pill: "pill-interval", optKey: "interval", defaultIdx: 2, workout: "輕快維持跑：熱身 1.5k ＋ 5×400m（休 200m）＋ 緩和 1.5k", target: "4:20–4:30/km · 保持輕快不力竭" },
-          { id: "w4-0122", date: "22/1 (五)", type: "Tempo", pill: "pill-tempo", optKey: "tempo", defaultIdx: 1, workout: "熱身 1k ＋ 輕 Tempo 4.0 km ＋ 緩和 1k", target: "5:00–5:05/km · 輕鬆可控" },
-          { id: "w4-0124", date: "24/1 (日)", type: "LSD", pill: "pill-lsd", optKey: "lsd", defaultIdx: 1, workout: "減量版 Zone 2 有氧長距離", target: "6:45–7:20/km · HR 132–144 bpm" }
+          { id: "w4-0119", date: "19/1 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 2, workout: "輕鬆恢復跑（嚴守低心率，完全放鬆）", target: "Z1–Z2下緣: 125–140 bpm · 6:50–7:30/km" },
+          { id: "w4-0120", date: "20/1 (三)", type: "Interval", pill: "pill-interval", optKey: "interval", defaultIdx: 2, workout: "輕快維持跑：熱身 1.5k ＋ 5×400m（休 200m）＋ 緩和 1.5k", target: "4:20–4:30/km · Z4（保持輕快不力竭）" },
+          { id: "w4-0122", date: "22/1 (五)", type: "Tempo", pill: "pill-tempo", optKey: "tempo", defaultIdx: 1, workout: "熱身 1k ＋ 輕 Tempo 4.0 km ＋ 緩和 1k", target: "5:00–5:05/km · Z3上緣–Z4（155–166 bpm）" },
+          { id: "w4-0124", date: "24/1 (日)", type: "LSD", pill: "pill-lsd", optKey: "lsd", defaultIdx: 1, workout: "減量版 Zone 2 有氧長距離", target: "Z2: 134–146 bpm · 6:45–7:20/km" }
         ]
       },
       {
@@ -1184,10 +1196,10 @@ html_template = r"""<!DOCTYPE html>
         title: "Week 5（25/1 – 31/1）專項強化週",
         focus: "正式進入 1000m 專項間歇（5×1000m @ 4:45/km）＋ Tempo 5.5 km；若腿緊可微調 Easy 距離",
         items: [
-          { id: "w5-0126", date: "26/1 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 6, workout: "有氧輕鬆跑（如感到疲勞可用右側選單縮至 5.5–6 km）", target: "6:40–7:15/km · HR 130–144 bpm" },
-          { id: "w5-0127", date: "27/1 (三)", type: "Interval", pill: "pill-interval", optKey: "interval", defaultIdx: 8, workout: "熱身 1.5k ＋ 5×1000m（組間慢跑/走 2.5–3 分）＋ 緩和 1.5k", target: "主課表 4:45/km · 10K 專項配速節奏" },
-          { id: "w5-0129", date: "29/1 (五)", type: "Tempo", pill: "pill-tempo", optKey: "tempo", defaultIdx: 6, workout: "熱身 1.5k ＋ Tempo 5.5 km ＋ 緩和 1k", target: "5:00/km · HR 156–168 bpm" },
-          { id: "w5-0131", date: "31/1 (日)", type: "LSD", pill: "pill-lsd", optKey: "lsd", defaultIdx: 4, workout: "Zone 2 長距離耐力跑（13 km）", target: "6:40–7:15/km · HR 133–146 bpm" }
+          { id: "w5-0126", date: "26/1 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 6, workout: "有氧輕鬆跑（如感到疲勞可用右側選單縮至 5.5–6 km）", target: "Z2: 134–148 bpm · 6:40–7:15/km" },
+          { id: "w5-0127", date: "27/1 (三)", type: "Interval", pill: "pill-interval", optKey: "interval", defaultIdx: 8, workout: "熱身 1.5k ＋ 5×1000m（組間慢跑/走 2.5–3 分）＋ 緩和 1.5k", target: "4:45/km · Z4上緣–Z5（170–182 bpm）" },
+          { id: "w5-0129", date: "29/1 (五)", type: "Tempo", pill: "pill-tempo", optKey: "tempo", defaultIdx: 6, workout: "熱身 1.5k ＋ Tempo 5.5 km ＋ 緩和 1k", target: "5:00/km · Z4（161–173 bpm）" },
+          { id: "w5-0131", date: "31/1 (日)", type: "LSD", pill: "pill-lsd", optKey: "lsd", defaultIdx: 4, workout: "Zone 2 長距離耐力跑（13 km）", target: "Z2: 134–148 bpm · 6:40–7:15/km" }
         ]
       },
       {
@@ -1195,10 +1207,10 @@ html_template = r"""<!DOCTYPE html>
         title: "Week 6（1/2 – 7/2）巔峰週 Peak Week",
         focus: "全週期最高負荷！6×1000m ＋ 6 km 目標配速模擬跑 ＋ 14 km LSD（完訓即具備 SUB 50 實力）",
         items: [
-          { id: "w6-0202", date: "2/2 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 7, workout: "有氧輕鬆跑（若疲勞可優先縮減本課至 5.5–6 km 保主課）", target: "6:40–7:15/km · HR 130–144 bpm" },
-          { id: "w6-0203", date: "3/2 (三)", type: "Interval", pill: "pill-interval", optKey: "interval", defaultIdx: 9, workout: "熱身 1.5k ＋ 6×1000m（組間休 2.5–3 分）＋ 緩和 1k", target: "主課表 4:45/km · 模擬 10K 後段抗疲勞" },
-          { id: "w6-0205", date: "5/2 (五)", type: "Tempo", pill: "pill-tempo", optKey: "tempo", defaultIdx: 7, workout: "熱身 2k ＋ Tempo 6.0 km（或 2×3 km 模擬跑）＋ 緩和 1.5k", target: "5:00/km · 精準鎖定目標配速感" },
-          { id: "w6-0207", date: "7/2 (日)", type: "LSD", pill: "pill-lsd", optKey: "lsd", defaultIdx: 5, workout: "全週期最長 LSD（14 km，末 2 km 可自然微加速）", target: "前 12k 6:40–7:15/km · HR &lt; 148" }
+          { id: "w6-0202", date: "2/2 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 7, workout: "有氧輕鬆跑（若疲勞可優先縮減本課至 5.5–6 km 保主課）", target: "Z2: 134–148 bpm · 6:40–7:15/km" },
+          { id: "w6-0203", date: "3/2 (三)", type: "Interval", pill: "pill-interval", optKey: "interval", defaultIdx: 9, workout: "熱身 1.5k ＋ 6×1000m（組間休 2.5–3 分）＋ 緩和 1k", target: "4:45/km · Z4上緣–Z5（170–183 bpm）" },
+          { id: "w6-0205", date: "5/2 (五)", type: "Tempo", pill: "pill-tempo", optKey: "tempo", defaultIdx: 7, workout: "熱身 2k ＋ Tempo 6.0 km（或 2×3 km 模擬跑）＋ 緩和 1.5k", target: "5:00/km · Z4（161–174 bpm）" },
+          { id: "w6-0207", date: "7/2 (日)", type: "LSD", pill: "pill-lsd", optKey: "lsd", defaultIdx: 5, workout: "全週期最長 LSD（14 km，末 2 km 可自然微加速）", target: "前 12k 守 Z2（134–148 bpm）" }
         ]
       },
       {
@@ -1206,10 +1218,10 @@ html_template = r"""<!DOCTYPE html>
         title: "Week 7（8/2 – 14/2）賽前減量 Taper 1（-20%）",
         focus: "開始減量釋放疲勞，4×1000m 保持速度神經敏銳度，切忌貪快或加量",
         items: [
-          { id: "w7-0209", date: "9/2 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 5, workout: "輕鬆恢復跑（感受雙腿開始變輕盈）", target: "6:40–7:15/km · HR 130–142 bpm" },
-          { id: "w7-0210", date: "10/2 (三)", type: "Interval", pill: "pill-interval", optKey: "interval", defaultIdx: 7, workout: "熱身 1.5k ＋ 4×1000m（維持速度感，不拼極限）＋ 緩和 1.5k", target: "4:45/km · 留有餘力完成" },
-          { id: "w7-0212", date: "12/2 (五)", type: "Tempo", pill: "pill-tempo", optKey: "tempo", defaultIdx: 3, workout: "熱身 1.5k ＋ Tempo 4.0 km ＋ 緩和 1.5k", target: "5:00/km · 輕鬆順暢鎖定配速" },
-          { id: "w7-0214", date: "14/2 (日)", type: "LSD", pill: "pill-lsd", optKey: "lsd", defaultIdx: 2, workout: "減量版 Zone 2 有氧長距離", target: "6:40–7:15/km · HR 130–144 bpm" }
+          { id: "w7-0209", date: "9/2 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 5, workout: "輕鬆恢復跑（感受雙腿開始變輕盈）", target: "Z2: 134–146 bpm · 6:40–7:15/km" },
+          { id: "w7-0210", date: "10/2 (三)", type: "Interval", pill: "pill-interval", optKey: "interval", defaultIdx: 7, workout: "熱身 1.5k ＋ 4×1000m（維持速度感，不拼極限）＋ 緩和 1.5k", target: "4:45/km · Z4（165–176 bpm · 留餘力）" },
+          { id: "w7-0212", date: "12/2 (五)", type: "Tempo", pill: "pill-tempo", optKey: "tempo", defaultIdx: 3, workout: "熱身 1.5k ＋ Tempo 4.0 km ＋ 緩和 1.5k", target: "5:00/km · Z3上緣–Z4（155–168 bpm）" },
+          { id: "w7-0214", date: "14/2 (日)", type: "LSD", pill: "pill-lsd", optKey: "lsd", defaultIdx: 2, workout: "減量版 Zone 2 有氧長距離", target: "Z2: 134–146 bpm · 6:40–7:15/km" }
         ]
       },
       {
@@ -1217,9 +1229,9 @@ html_template = r"""<!DOCTYPE html>
         title: "Week 8（15/2 – 21/2）比賽／驗收週 Race Week 🏆",
         focus: "週五、週六完全休息儲備肝醣與能量，星期日 21/2 迎戰 10K SUB 50！",
         items: [
-          { id: "w8-0216", date: "16/2 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 2, workout: "賽前輕鬆跑（保持血液循環，勿操勞）", target: "6:45–7:20/km · HR &lt; 140 bpm" },
+          { id: "w8-0216", date: "16/2 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 2, workout: "賽前輕鬆跑（保持血液循環，勿操勞）", target: "Z1–Z2: 128–142 bpm · 6:45–7:20/km" },
           { id: "w8-0218", date: "18/2 (四)", type: "喚醒跑", pill: "pill-interval", optKey: "interval", defaultIdx: 0, workout: "賽前喚醒跑：熱身 2k ＋ 3×400m @ 5:00/km 找感覺 ＋ 緩和 1.3k（週五六全休）", target: "主課 5:00/km · 輕快收工" },
-          { id: "w8-0221", date: "21/2 (日)", type: "🏆 10K 目標日", pill: "pill-test", optKey: "race", defaultIdx: 0, workout: "🏆 10K SUB 50 實戰日（熱身 2k ＋ 10K 全力穩配 ＋ 緩和 1k）", target: "前 5k 穩守 5:00/km，後 5k 順勢推進 → 目標 &lt; 50:00！" }
+          { id: "w8-0221", date: "21/2 (日)", type: "🏆 10K 目標日", pill: "pill-test", optKey: "race", defaultIdx: 0, workout: "🏆 10K SUB 50 實戰日（熱身 2k ＋ 10K 全力穩配 ＋ 緩和 1k）", target: "前 5k Z3–Z4（155–165）→ 後 5k Z4（165–175）→ 破 50:00！" }
         ]
       }
     ];
@@ -1505,11 +1517,38 @@ html_template = r"""<!DOCTYPE html>
         plugins: [goalLinesPlugin]
       });
 
-      // Chart 2: Aerobic Efficiency & HR
+      // Chart 2: Aerobic Efficiency & HR (with Garmin Z2=148 & Z4=161 reference lines)
       const effRuns = runs.filter(r => r.eff && r.avg_hr);
       const effLabels = effRuns.map(r => fmtDM(r.date));
       const effVals = effRuns.map(r => r.eff);
       const hrVals = effRuns.map(r => r.avg_hr);
+
+      const hrZonesPlugin = {
+        id: "hrZoneLines",
+        afterDatasetsDraw(chart) {
+          const { ctx, chartArea: { left, right }, scales: { yHR } } = chart;
+          if (!yHR) return;
+          const drawHrLine = (val, color, text) => {
+            const y = yHR.getPixelForValue(val);
+            if (y < chart.chartArea.top || y > chart.chartArea.bottom) return;
+            ctx.save();
+            ctx.beginPath();
+            ctx.setLineDash([5, 4]);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1.3;
+            ctx.moveTo(left, y);
+            ctx.lineTo(right, y);
+            ctx.stroke();
+            ctx.fillStyle = color;
+            ctx.font = "700 10.5px sans-serif";
+            ctx.textAlign = "right";
+            ctx.fillText(text, right - 6, y - 4);
+            ctx.restore();
+          };
+          drawHrLine(148, "rgba(74, 222, 128, 0.85)", "Z2 上限 148 bpm");
+          drawHrLine(161, "rgba(251, 146, 60, 0.85)", "Z4 閾值 161 bpm");
+        }
+      };
 
       if (effChartInst) effChartInst.destroy();
       effChartInst = new Chart(document.getElementById("efficiencyChart"), {
@@ -1555,8 +1594,9 @@ html_template = r"""<!DOCTYPE html>
                 },
                 label: ctx => {
                   const r = effRuns[ctx.dataIndex];
-                  if (ctx.datasetIndex === 0) return ` 有氧效率：${r.eff.toFixed(2)} m/拍（越高代表越省力）`;
-                  return ` 平均心率：${r.avg_hr} bpm（最高 ${r.max_hr || "--"}）`;
+                  if (ctx.datasetIndex === 0) return ` 有氧效率：${r.eff.toFixed(2)} m/拍`;
+                  const z = r.avg_hr < 134 ? "Z1" : r.avg_hr < 148 ? "Z2" : r.avg_hr < 161 ? "Z3" : r.avg_hr < 175 ? "Z4" : "Z5";
+                  return ` 平均心率：${r.avg_hr} bpm（Garmin ${z}｜最高 ${r.max_hr || "--"}）`;
                 }
               }
             }
@@ -1574,13 +1614,14 @@ html_template = r"""<!DOCTYPE html>
               type: "linear",
               position: "right",
               min: 115,
-              max: 185,
+              max: 188,
               ticks: { color: "#f43f5e" },
               grid: { display: false },
               title: { display: true, text: "心率 (bpm)", color: "#f43f5e" }
             }
           }
-        }
+        },
+        plugins: [hrZonesPlugin]
       });
     }
 
