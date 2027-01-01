@@ -701,7 +701,20 @@
       <div class="card-header">
         <div>
           <div class="card-title">🎯 10 公里進階目標路線圖（Road to SUB 40）</div>
-          <div class="card-desc">以 27/12/2026 實測（9.82 km @ 5:27/km）與 1/1/2027 Tempo（4.05 km @ 5:02/km · HR 149）為基準校準</div>
+          <div class="card-desc">以 27/12/2026 賽事 PB（9.82 km 實測 53:29 → 推算 10K <strong>54:28</strong>）與 1/1/2027 Tempo（4.05 km @ 5:02/km · HR 149）為基準</div>
+        </div>
+      </div>
+
+      <!-- Current 10K PB Benchmark Banner -->
+      <div style="background:linear-gradient(135deg, rgba(250,204,21,0.12), rgba(56,189,248,0.10)); border:1px solid rgba(250,204,21,0.35); border-radius:13px; padding:14px 18px; margin-bottom:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+        <div>
+          <div style="font-size:12px; font-weight:700; color:var(--accent-gold); letter-spacing:0.04em;">🏅 目前 10K 實戰 PB 基準（27/12/2026 賽事）</div>
+          <div style="font-size:22px; font-weight:900; margin-top:2px;">推算 10K：<span style="color:var(--accent-gold);">54:28</span> <span style="font-size:13.5px; font-weight:600; color:var(--text-muted);">（賽道 9.82 km 實測 53:29 · 均速 5:27/km · HR 158）</span></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; font-size:12.5px;">
+          <span style="background:var(--bg-card); border:1px solid var(--border); padding:6px 11px; border-radius:9px;">距 SUB 50：<strong style="color:var(--accent-run);">-4:28</strong>（-27秒/km）</span>
+          <span style="background:var(--bg-card); border:1px solid var(--border); padding:6px 11px; border-radius:9px;">距 SUB 45：<strong style="color:var(--accent-trail);">-9:28</strong>（-57秒/km）</span>
+          <span style="background:var(--bg-card); border:1px solid var(--border); padding:6px 11px; border-radius:9px;">距 SUB 40：<strong style="color:var(--accent-gold);">-14:28</strong>（-1:27/km）</span>
         </div>
       </div>
 
@@ -864,10 +877,10 @@
           <div class="pb-val">5:02 <span style="font-size:14px;font-weight:600">/km @ 149 bpm</span></div>
           <div class="pb-meta">1/1/2027 · 4.05 km · 效率指數 1.33 · 步頻 179 spm · 步幅 1.11 m</div>
         </div>
-        <div class="pb-card">
-          <div class="pb-tag" style="color:var(--accent-run)">🛣️ 最長單次路跑</div>
-          <div class="pb-val">9.82 <span style="font-size:14px;font-weight:600">km</span></div>
-          <div class="pb-meta">27/12/2026 · 53:29 · 配速 5:27/km · 平均心率 158 bpm</div>
+        <div class="pb-card" style="border-color:rgba(250,204,21,0.45); background:linear-gradient(155deg, rgba(250,204,21,0.10), var(--bg-subtle) 65%);">
+          <div class="pb-tag" style="color:var(--accent-gold)">🏅 10K 賽事 PB（依均速推算）</div>
+          <div class="pb-val" style="color:var(--accent-gold)">54:28 <span style="font-size:13px;font-weight:600;color:var(--text-muted)">(9.82k 53:29)</span></div>
+          <div class="pb-meta">27/12/2026 賽事 · 均速 5:27/km · 平均心率 158 bpm · 步頻 173 spm</div>
         </div>
         <div class="pb-card">
           <div class="pb-tag" style="color:var(--accent-trail)">⛰️ 單次最高路跑爬升</div>
@@ -2300,7 +2313,7 @@
     "strokes": null,
     "min_temp": 13,
     "max_temp": 21,
-    "note": ""
+    "note": "🏅 10K 賽事 PB（9.82k 53:29｜推算 10K 54:28）"
   },
   {
     "row": 5,
@@ -2538,10 +2551,10 @@
           <div class="kpi-value">${Math.round(avgHr)}<span class="kpi-unit">bpm</span></div>
           <div class="kpi-sub">平均步頻 ${Math.round(avgCad)} spm · 1/1 Tempo 達 179 spm</div>
         </div>
-        <div class="kpi-card" style="--kpi-color: var(--accent-trail)">
-          <div class="kpi-label">最長單次路跑 <span>🛣️</span></div>
-          <div class="kpi-value">${longest.dist_km.toFixed(2)}<span class="kpi-unit">km</span></div>
-          <div class="kpi-sub">${fmtDM(longest.date, true)} · 配速 ${fmtPace(longest.pace_sec)} · HR ${longest.avg_hr}</div>
+        <div class="kpi-card" style="--kpi-color: var(--accent-gold)">
+          <div class="kpi-label">10K 賽事 PB（推算） <span>🏅</span></div>
+          <div class="kpi-value">54:28<span class="kpi-unit">/10K</span></div>
+          <div class="kpi-sub">27/12 賽事 9.82 km 實測 53:29（5:27/km）</div>
         </div>
         <div class="kpi-card" style="--kpi-color: var(--accent-green)">
           <div class="kpi-label">最快主課配速 <span>⚡</span></div>
