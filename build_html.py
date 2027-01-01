@@ -715,7 +715,7 @@ html_template = r"""<!DOCTYPE html>
       <div>
         <div class="hero-badge">📊 2026–2027 FITNESS ANALYTICS & 10K ROADMAP</div>
         <h1>運動全記錄 · 10K 目標與 1 月課表</h1>
-        <p class="hero-sub">數據更新至 2027/01/01 · 累計 65 次訓練、50 個活躍日 · 涵蓋划船、路跑、越野跑與行山</p>
+        <p class="hero-sub">數據更新至 1/1/2027 · 累計 65 次訓練、50 個活躍日 · 涵蓋划船、路跑、越野跑與行山</p>
       </div>
       <div class="hero-actions">
         <a class="btn" href="#goals">🎯 10K 目標</a>
@@ -727,7 +727,7 @@ html_template = r"""<!DOCTYPE html>
     <!-- Latest Session Highlight Banner -->
     <div class="update-banner">
       <div>
-        🆕 <strong>2027/01/01 元旦 Tempo 課表已匯入（共 6.33 km）</strong>：熱身 1.27 km (6:05/km) → <strong>主課表 4.05 km @ 5:02/km（平均心率僅 149 bpm、步頻 179 spm！）</strong> → 緩和 1.01 km (7:38/km)。你的有氧效率大幅躍升，距離 <strong>SUB 50</strong> 只差臨門一腳！
+        🆕 <strong>1/1/2027 元旦 Tempo 課表已匯入（共 6.33 km）</strong>：熱身 1.27 km (6:05/km) → <strong>主課表 4.05 km @ 5:02/km（平均心率僅 149 bpm、步頻 179 spm！）</strong> → 緩和 1.01 km (7:38/km)。你的有氧效率大幅躍升，距離 <strong>SUB 50</strong> 只差臨門一腳！
       </div>
     </div>
 
@@ -770,7 +770,7 @@ html_template = r"""<!DOCTYPE html>
       <div class="card-header">
         <div>
           <div class="card-title">🎯 10 公里進階目標路線圖（Road to SUB 40）</div>
-          <div class="card-desc">以 2026/12/27 實測（9.82 km @ 5:27/km）與 2027/01/01 Tempo（4.05 km @ 5:02/km · HR 149）為基準校準</div>
+          <div class="card-desc">以 27/12/2026 實測（9.82 km @ 5:27/km）與 1/1/2027 Tempo（4.05 km @ 5:02/km · HR 149）為基準校準</div>
         </div>
       </div>
 
@@ -861,8 +861,8 @@ html_template = r"""<!DOCTYPE html>
       </div>
 
       <div class="plan-progress-bar">
-        <strong id="planProgressText">已完成 1 / 18 課（6%）</strong>
-        <div class="plan-bar-track"><div class="plan-bar-fill" id="planBarFill" style="width:6%"></div></div>
+        <strong id="planProgressText">已完成 3 / 20 課（15%）</strong>
+        <div class="plan-bar-track"><div class="plan-bar-fill" id="planBarFill" style="width:15%"></div></div>
         <span style="color:var(--text-muted);font-size:12px;">勾選進度會自動儲存於本機瀏覽器</span>
       </div>
 
@@ -977,32 +977,32 @@ html_template = r"""<!DOCTYPE html>
         <div class="pb-card">
           <div class="pb-tag" style="color:var(--accent-run)">⚡ 最快路跑配速（≥2 km）</div>
           <div class="pb-val">4:04 <span style="font-size:14px;font-weight:600">/km</span></div>
-          <div class="pb-meta">2026/11/18 · 2.04 km · 步頻 182 spm（12/23 4.01 km @ 4:08/km）</div>
+          <div class="pb-meta">18/11/2026 · 2.04 km · 步頻 182 spm（23/12 4.01 km @ 4:08/km）</div>
         </div>
         <div class="pb-card">
           <div class="pb-tag" style="color:var(--accent-green)">💎 最佳有氧效率 Tempo</div>
           <div class="pb-val">5:02 <span style="font-size:14px;font-weight:600">/km @ 149 bpm</span></div>
-          <div class="pb-meta">2027/01/01 · 4.05 km · 步頻 179 spm · 步幅 1.11 m</div>
+          <div class="pb-meta">1/1/2027 · 4.05 km · 步頻 179 spm · 步幅 1.11 m</div>
         </div>
         <div class="pb-card">
           <div class="pb-tag" style="color:var(--accent-run)">🛣️ 最長單次路跑</div>
           <div class="pb-val">9.82 <span style="font-size:14px;font-weight:600">km</span></div>
-          <div class="pb-meta">2026/12/27 · 53:29 · 配速 5:27/km · 平均心率 158 bpm</div>
+          <div class="pb-meta">27/12/2026 · 53:29 · 配速 5:27/km · 平均心率 158 bpm</div>
         </div>
         <div class="pb-card">
           <div class="pb-tag" style="color:var(--accent-row)">🚣 最長單次划船</div>
           <div class="pb-val">10.20 <span style="font-size:14px;font-weight:600">km</span></div>
-          <div class="pb-meta">2026/04/13 · 1:32:00 · 配速 4:31/500m</div>
+          <div class="pb-meta">13/4/2026 · 1:32:00 · 配速 4:31/500m</div>
         </div>
         <div class="pb-card">
           <div class="pb-tag" style="color:var(--accent-trail)">⛰️ 單次最高爬升 & 燃脂</div>
           <div class="pb-val">693 <span style="font-size:14px;font-weight:600">m</span> / 1,465 <span style="font-size:14px;font-weight:600">kcal</span></div>
-          <div class="pb-meta">2026/05/03 越野跑 · 9.41 km · 2:22:01 · 平均心率 163 bpm</div>
+          <div class="pb-meta">3/5/2026 越野跑 · 9.41 km · 2:22:01 · 平均心率 163 bpm</div>
         </div>
         <div class="pb-card">
           <div class="pb-tag" style="color:var(--accent-hr)">❤️ 實測最高心率</div>
           <div class="pb-val">197 <span style="font-size:14px;font-weight:600">bpm</span></div>
-          <div class="pb-meta">2026/10/10 10:27 路跑 · 2.60 km（高溫 29–31°C）</div>
+          <div class="pb-meta">10/10/2026 10:27 路跑 · 2.60 km（高溫 29–31°C）</div>
         </div>
       </div>
     </section>
@@ -1078,78 +1078,80 @@ html_template = r"""<!DOCTYPE html>
       "Hiking": "行山 Hiking"
     };
 
-    // --- January 2027 Training Plan Data ---
+    // --- January 2027 Training Plan Data (D/M format, Week 1: 28/12 – 3/1) ---
     const JAN_PLAN = [
       {
         week: "W1",
-        title: "Week 1（1/1 – 1/3）本週收官 · 建立四練節奏",
-        targetKm: "本週合計 ~26.9 km（1月佔 16.3 km）",
-        focus: "延續 12/29 Easy、12/30 間歇與 1/1 Tempo，週日完成 10K Zone 2 LSD",
+        title: "Week 1（28/12 – 3/1）本週收官 · 建立四練節奏",
+        targetKm: "本週合計 26.9 km",
+        focus: "本週已順利完成 Easy、Interval、Tempo 三課，星期日 3/1 以 Zone 2 完成 10K LSD 收官",
         items: [
-          { id: "jan-01", date: "1/1 (五)", type: "Tempo", pill: "pill-tempo", workout: "熱身 1.27k ＋ Tempo 4.05k ＋ 緩和 1.01k", target: "實測 5:02/km · HR 149 bpm（已完成！）", km: "6.3 km", defaultDone: true },
-          { id: "jan-03", date: "1/3 (日)", type: "LSD", pill: "pill-lsd", workout: "Zone 2 有氧長距離 10 km（平路為主，專注穩心率）", target: "6:45–7:20/km · HR 132–145 bpm", km: "10.0 km", defaultDone: false }
+          { id: "w1-1229", date: "29/12 (二)", type: "Easy", pill: "pill-easy", workout: "輕鬆跑 0.47k ＋ 4.01k（純 Zone 2 有氧打底）", target: "實測 7:09–7:56/km · HR 124–132 bpm（已完成！）", km: "4.5 km", defaultDone: true },
+          { id: "w1-1230", date: "30/12 (三)", type: "Interval", pill: "pill-interval", workout: "熱身 0.98k ＋ 間歇主課表 5.06k（移動時間 22:34）", target: "實測最高速 29.4 km/h（已完成！）", km: "6.0 km", defaultDone: true },
+          { id: "w1-0101", date: "1/1 (五)", type: "Tempo", pill: "pill-tempo", workout: "熱身 1.27k ＋ Tempo 4.05k ＋ 緩和 1.01k", target: "實測 5:02/km · HR 149 bpm（已完成！）", km: "6.3 km", defaultDone: true },
+          { id: "w1-0103", date: "3/1 (日)", type: "LSD", pill: "pill-lsd", workout: "Zone 2 有氧長距離 10 km（平路為主，專注穩心率）", target: "6:45–7:20/km · HR 132–145 bpm", km: "10.0 km", defaultDone: false }
         ]
       },
       {
         week: "W2",
-        title: "Week 2（1/4 – 1/10）穩固基礎週 · 熟悉配速區間",
+        title: "Week 2（4/1 – 10/1）穩固基礎週 · 熟悉配速區間",
         targetKm: "預計週跑量：27.5 km",
         focus: "週一/四/六完全休息；建立 6×400m 速度感與 4.5 km 節奏耐力",
         items: [
-          { id: "jan-05", date: "1/5 (二)", type: "Easy", pill: "pill-easy", workout: "輕鬆恢復跑 5 km（純 Zone 2，放鬆小腿）", target: "6:50–7:30/km · HR 130–142 bpm", km: "5.0 km" },
-          { id: "jan-06", date: "1/6 (三)", type: "Interval", pill: "pill-interval", workout: "熱身 1.5k ＋ 6×400m（組間慢跑/走 200m）＋ 緩和 1k", target: "主課表 4:05–4:15/km · 專注步頻 180+", km: "6.0 km" },
-          { id: "jan-08", date: "1/8 (五)", type: "Tempo", pill: "pill-tempo", workout: "熱身 1k ＋ Tempo 4.5 km ＋ 緩和 1k", target: "4:58–5:05/km · HR 152–164 bpm", km: "6.5 km" },
-          { id: "jan-10", date: "1/10 (日)", type: "LSD", pill: "pill-lsd", workout: "Zone 2 有氧長距離 10 km（維持穩定步頻 168+）", target: "6:40–7:15/km · HR 132–145 bpm", km: "10.0 km" }
+          { id: "jan-05", date: "5/1 (二)", type: "Easy", pill: "pill-easy", workout: "輕鬆恢復跑 5 km（純 Zone 2，放鬆小腿）", target: "6:50–7:30/km · HR 130–142 bpm", km: "5.0 km" },
+          { id: "jan-06", date: "6/1 (三)", type: "Interval", pill: "pill-interval", workout: "熱身 1.5k ＋ 6×400m（組間慢跑/走 200m）＋ 緩和 1k", target: "主課表 4:05–4:15/km · 專注步頻 180+", km: "6.0 km" },
+          { id: "jan-08", date: "8/1 (五)", type: "Tempo", pill: "pill-tempo", workout: "熱身 1k ＋ Tempo 4.5 km ＋ 緩和 1k", target: "4:58–5:05/km · HR 152–164 bpm", km: "6.5 km" },
+          { id: "jan-10", date: "10/1 (日)", type: "LSD", pill: "pill-lsd", workout: "Zone 2 有氧長距離 10 km（維持穩定步頻 168+）", target: "6:40–7:15/km · HR 132–145 bpm", km: "10.0 km" }
         ]
       },
       {
         week: "W3",
-        title: "Week 3（1/11 – 1/17）負荷進階週 · 拉長間歇與 LSD",
+        title: "Week 3（11/1 – 17/1）負荷進階週 · 拉長間歇與 LSD",
         targetKm: "預計週跑量：31.5 km",
         focus: "間歇拉長至 800m 提升 VO2max；Tempo 推進至 5 km（半場 10K 配速感）",
         items: [
-          { id: "jan-12", date: "1/12 (二)", type: "Easy", pill: "pill-easy", workout: "輕鬆跑 5.5 km ＋ 4×80m 輕鬆加速跑（Strides）", target: "6:40–7:15/km · HR 130–143 bpm", km: "6.0 km" },
-          { id: "jan-13", date: "1/13 (三)", type: "Interval", pill: "pill-interval", workout: "熱身 1.5k ＋ 5×800m（組間慢跑 400m / 2分半）＋ 緩和 1k", target: "主課表 4:20–4:30/km · 保持後段不掉速", km: "6.5 km" },
-          { id: "jan-15", date: "1/15 (五)", type: "Tempo", pill: "pill-tempo", workout: "熱身 1k ＋ Tempo 5.0 km ＋ 緩和 1k", target: "4:55–5:02/km · HR 155–166 bpm", km: "7.0 km" },
-          { id: "jan-17", date: "1/17 (日)", type: "LSD", pill: "pill-lsd", workout: "Zone 2 長距離進階 12 km（建議攜帶水或膠）", target: "6:40–7:15/km · HR 133–146 bpm", km: "12.0 km" }
+          { id: "jan-12", date: "12/1 (二)", type: "Easy", pill: "pill-easy", workout: "輕鬆跑 5.5 km ＋ 4×80m 輕鬆加速跑（Strides）", target: "6:40–7:15/km · HR 130–143 bpm", km: "6.0 km" },
+          { id: "jan-13", date: "13/1 (三)", type: "Interval", pill: "pill-interval", workout: "熱身 1.5k ＋ 5×800m（組間慢跑 400m / 2分半）＋ 緩和 1k", target: "主課表 4:20–4:30/km · 保持後段不掉速", km: "6.5 km" },
+          { id: "jan-15", date: "15/1 (五)", type: "Tempo", pill: "pill-tempo", workout: "熱身 1k ＋ Tempo 5.0 km ＋ 緩和 1k", target: "4:55–5:02/km · HR 155–166 bpm", km: "7.0 km" },
+          { id: "jan-17", date: "17/1 (日)", type: "LSD", pill: "pill-lsd", workout: "Zone 2 長距離進階 12 km（建議攜帶水或膠）", target: "6:40–7:15/km · HR 133–146 bpm", km: "12.0 km" }
         ]
       },
       {
         week: "W4",
-        title: "Week 4（1/18 – 1/24）強度高峰週 · 1000m 經典課表",
+        title: "Week 4（18/1 – 24/1）強度高峰週 · 1000m 經典課表",
         targetKm: "預計週跑量：33.5 km",
         focus: "全月最高負荷週：4×1000m ＋ 6 km Tempo，為 SUB 50 奠定強大心肺支撐",
         items: [
-          { id: "jan-19", date: "1/19 (二)", type: "Easy", pill: "pill-easy", workout: "輕鬆跑 6 km（嚴守低心率，為週三存體力）", target: "6:40–7:20/km · HR 130–143 bpm", km: "6.0 km" },
-          { id: "jan-20", date: "1/20 (三)", type: "Interval", pill: "pill-interval", workout: "熱身 1.5k ＋ 4×1000m（組間慢跑/走 3 分鐘）＋ 緩和 1k", target: "主課表 4:25–4:35/km · 均速穩定最重要", km: "6.5 km" },
-          { id: "jan-22", date: "1/22 (五)", type: "Tempo", pill: "pill-tempo", workout: "熱身 1k ＋ Tempo 6.0 km（或 2×3k 休 2 分）＋ 緩和 1k", target: "4:58–5:05/km · HR 156–168 bpm", km: "8.0 km" },
-          { id: "jan-24", date: "1/24 (日)", type: "LSD", pill: "pill-lsd", workout: "Zone 2 長距離 13 km（最後 2 km 可自然微加速至 6:00/km）", target: "前 11k 6:40–7:15/km · HR &lt; 148", km: "13.0 km" }
+          { id: "jan-19", date: "19/1 (二)", type: "Easy", pill: "pill-easy", workout: "輕鬆跑 6 km（嚴守低心率，為週三存體力）", target: "6:40–7:20/km · HR 130–143 bpm", km: "6.0 km" },
+          { id: "jan-20", date: "20/1 (三)", type: "Interval", pill: "pill-interval", workout: "熱身 1.5k ＋ 4×1000m（組間慢跑/走 3 分鐘）＋ 緩和 1k", target: "主課表 4:25–4:35/km · 均速穩定最重要", km: "6.5 km" },
+          { id: "jan-22", date: "22/1 (五)", type: "Tempo", pill: "pill-tempo", workout: "熱身 1k ＋ Tempo 6.0 km（或 2×3k 休 2 分）＋ 緩和 1k", target: "4:58–5:05/km · HR 156–168 bpm", km: "8.0 km" },
+          { id: "jan-24", date: "24/1 (日)", type: "LSD", pill: "pill-lsd", workout: "Zone 2 長距離 13 km（最後 2 km 可自然微加速至 6:00/km）", target: "前 11k 6:40–7:15/km · HR &lt; 148", km: "13.0 km" }
         ]
       },
       {
         week: "W5",
-        title: "Week 5（1/25 – 1/31）減量恢復 ＋ 5K 驗收測試週",
-        targetKm: "預計週跑量：25.5 km（1 月總目標 ~134 km）",
-        focus: "跑量下修約 25% 讓身體超補償吸收，週日進行 5K 測驗檢視 SUB 50 進度！",
+        title: "Week 5（25/1 – 31/1）減量恢復 ＋ 5K 驗收測試週",
+        targetKm: "預計週跑量：23.5 km（五週總計 ~143 km）",
+        focus: "跑量下修約 25% 讓身體超補償吸收，週日 31/1 進行 5K 測驗檢視 SUB 50 進度！",
         items: [
-          { id: "jan-26", date: "1/26 (二)", type: "Easy", pill: "pill-easy", workout: "輕鬆恢復跑 5 km（純放鬆，檢視雙腿疲勞度）", target: "6:50–7:30/km · HR 128–140 bpm", km: "5.0 km" },
-          { id: "jan-27", date: "1/27 (三)", type: "Interval", pill: "pill-interval", workout: "減量輕間歇：熱身 1.5k ＋ 4×400m ＋ 緩和 1.5k", target: "4:15–4:25/km · 保持腳步輕快不力竭", km: "5.0 km" },
-          { id: "jan-29", date: "1/29 (五)", type: "Easy", pill: "pill-easy", workout: "賽前喚醒跑 4 km ＋ 3×100m 加速跑（替代 Tempo 存體力）", target: "6:40–7:10/km · 輕鬆流汗即可", km: "4.5 km" },
-          { id: "jan-31", date: "1/31 (日)", type: "5K 測驗 / LSD", pill: "pill-test", workout: "🌟 5K 驗收測驗（熱身 2k ＋ 5K 全力穩配 ＋ 緩和 2k）或改跑 10k Zone 2", target: "目標 5K &lt; 24:15（均速 4:50/km）即穩握 SUB 50！", km: "9.0 km" }
+          { id: "jan-26", date: "26/1 (二)", type: "Easy", pill: "pill-easy", workout: "輕鬆恢復跑 5 km（純放鬆，檢視雙腿疲勞度）", target: "6:50–7:30/km · HR 128–140 bpm", km: "5.0 km" },
+          { id: "jan-27", date: "27/1 (三)", type: "Interval", pill: "pill-interval", workout: "減量輕間歇：熱身 1.5k ＋ 4×400m ＋ 緩和 1.5k", target: "4:15–4:25/km · 保持腳步輕快不力竭", km: "5.0 km" },
+          { id: "jan-29", date: "29/1 (五)", type: "Easy", pill: "pill-easy", workout: "賽前喚醒跑 4 km ＋ 3×100m 加速跑（替代 Tempo 存體力）", target: "6:40–7:10/km · 輕鬆流汗即可", km: "4.5 km" },
+          { id: "jan-31", date: "31/1 (日)", type: "5K 測驗 / LSD", pill: "pill-test", workout: "🌟 5K 驗收測驗（熱身 2k ＋ 5K 全力穩配 ＋ 緩和 2k）或改跑 10k Zone 2", target: "目標 5K &lt; 24:15（均速 4:50/km）即穩握 SUB 50！", km: "9.0 km" }
         ]
       }
     ];
 
     let currentPlanFilter = "ALL";
-    const STORAGE_KEY = "jan2027_plan_checks_v1";
+    const STORAGE_KEY = "jan2027_plan_checks_v2";
 
     function loadPlanChecks() {
+      const defaults = { "w1-1229": true, "w1-1230": true, "w1-0101": true };
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-        if (!("jan-01" in saved)) saved["jan-01"] = true;
-        return saved;
+        return Object.assign({}, defaults, saved);
       } catch {
-        return { "jan-01": true };
+        return defaults;
       }
     }
 
@@ -1208,6 +1210,14 @@ html_template = r"""<!DOCTYPE html>
           }).join("")}
         </div>
       `).join("");
+    }
+
+    function fmtDM(isoDateTime, includeYear = false, includeTime = false) {
+      const [ymd, hm] = isoDateTime.split(" ");
+      const [y, m, d] = ymd.split("-").map(Number);
+      let out = includeYear ? `${d}/${m}/${y}` : `${d}/${m}`;
+      if (includeTime && hm) out += ` ${hm}`;
+      return out;
     }
 
     function fmtDuration(sec) {
@@ -1282,7 +1292,7 @@ html_template = r"""<!DOCTYPE html>
 
           cell.addEventListener("mousemove", e => {
             tooltip.innerHTML = `
-              <div style="font-weight:700;margin-bottom:4px;">${iso}（共 ${list.length} 次）</div>
+              <div style="font-weight:700;margin-bottom:4px;">${fmtDM(iso, true)}（共 ${list.length} 次）</div>
               ${list.map(x => `<div>• ${SPORT_LABELS[x.type]}：<strong>${x.dist_km.toFixed(2)} km</strong> · ${fmtDuration(x.duration_sec)}</div>`).join("")}
               <div style="margin-top:5px;padding-top:5px;border-top:1px solid rgba(255,255,255,0.15);color:#cbd5e1;font-size:11.5px;">
                 合計 ${totalDist.toFixed(2)} km · ${fmtDuration(totalDur)}${totalCal ? ` · ${totalCal} kcal` : ""}
@@ -1295,7 +1305,7 @@ html_template = r"""<!DOCTYPE html>
           cell.addEventListener("mouseleave", () => { tooltip.style.opacity = 0; });
         } else {
           cell.addEventListener("mousemove", e => {
-            tooltip.innerHTML = `<div>${iso} · 休息日</div>`;
+            tooltip.innerHTML = `<div>${fmtDM(iso, true)} · 休息日</div>`;
             tooltip.style.opacity = 1;
             tooltip.style.left = Math.min(e.clientX + 14, window.innerWidth - 200) + "px";
             tooltip.style.top = (e.clientY - 12) + "px";
@@ -1459,7 +1469,7 @@ html_template = r"""<!DOCTYPE html>
 
     function buildRunningChart() {
       const runs = RAW_DATA.filter(r => r.type === "Running" && r.pace_sec);
-      const labels = runs.map(r => r.date.slice(5, 10));
+      const labels = runs.map(r => fmtDM(r.date));
       const pacesMin = runs.map(r => +(r.pace_sec / 60).toFixed(2));
       const hrs = runs.map(r => r.avg_hr);
       const radii = runs.map(r => Math.max(4, Math.min(11, r.dist_km * 1.15)));
@@ -1506,7 +1516,7 @@ html_template = r"""<!DOCTYPE html>
               callbacks: {
                 title: items => {
                   const r = runs[items[0].dataIndex];
-                  return `${r.date} · ${r.dist_km.toFixed(2)} km`;
+                  return `${fmtDM(r.date, true, true)} · ${r.dist_km.toFixed(2)} km`;
                 },
                 label: ctx => {
                   const r = runs[ctx.dataIndex];
@@ -1599,7 +1609,7 @@ html_template = r"""<!DOCTYPE html>
       let rows = RAW_DATA.filter(r => {
         if (fType !== "ALL" && r.type !== fType) return false;
         if (fMonth !== "ALL" && r.ym !== fMonth) return false;
-        if (q && !(r.date.toLowerCase().includes(q) || r.type.toLowerCase().includes(q) || (r.note || "").toLowerCase().includes(q))) return false;
+        if (q && !(r.date.toLowerCase().includes(q) || fmtDM(r.date, true, true).toLowerCase().includes(q) || r.type.toLowerCase().includes(q) || (r.note || "").toLowerCase().includes(q))) return false;
         return true;
       });
 
@@ -1619,7 +1629,7 @@ html_template = r"""<!DOCTYPE html>
         const hrText = r.avg_hr ? `${r.avg_hr} / ${r.max_hr || "--"}` : "--";
         return `
           <tr>
-            <td>${r.date}</td>
+            <td>${fmtDM(r.date, true, true)}</td>
             <td><span class="badge ${badgeClass}">${SPORT_LABELS[r.type]}</span></td>
             <td><strong>${r.dist_km.toFixed(2)}</strong></td>
             <td>${fmtDuration(r.duration_sec)}</td>
