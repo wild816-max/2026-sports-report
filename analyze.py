@@ -27,7 +27,7 @@ def parse_pace(s):
 raw_records = [
     # Running (Jan 2027 - New)
     (102, "Running", "2027-01-01 22:12", 1.01, 69, parse_hms("07:41.4"), 141, 151, 164, parse_pace("7:38"), 4, 1274, None, 16, 17, "緩和跑 Cool-down"),
-    (103, "Running", "2027-01-01 21:47", 4.05, 220, parse_hms("0:20:23"), 149, 159, 179, parse_pace("5:02"), 14, 3642, None, 16, 19, "Tempo 主課表（149 bpm 高效！）"),
+    (103, "Running", "2027-01-01 21:47", 4.05, 220, parse_hms("0:20:23"), 149, 159, 179, parse_pace("5:02"), 14, 3642, None, 16, 19, "Tempo 主課表（16–19°C 冷天光學心率或偏低）"),
     (104, "Running", "2027-01-01 21:35", 1.27, 75, parse_hms("07:42.1"), 139, 155, 174, parse_pace("6:05"), 4, 1344, None, 20, 23, "熱身跑 Warm-up"),
 
     # Running (Dec 2026)
