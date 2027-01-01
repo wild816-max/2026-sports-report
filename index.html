@@ -681,7 +681,7 @@
       </div>
       <div class="hero-actions">
         <a class="btn" href="#goals">🎯 10K 目標</a>
-        <a class="btn" href="#jan-plan">📅 1 月課表</a>
+        <a class="btn" href="#jan-plan">📅 8 週課表</a>
         <a class="btn" href="#progress">🚀 進步追蹤</a>
         <a class="btn" href="#log">📋 跑步明細</a>
         <button class="btn" id="themeToggle" onclick="toggleTheme()">☀️ 淺色模式</button>
@@ -783,27 +783,30 @@
       </div>
     </section>
 
-    <!-- January 2027 Training Plan -->
+    <!-- 8-Week SUB 50 Training Plan -->
     <section class="card" id="jan-plan">
       <div class="card-header">
         <div>
-          <div class="card-title">📅 2027 年 1 月份專屬訓練課表（SUB 50 啟動計畫）</div>
-          <div class="card-desc">「週二 Easy · 週三 Interval · 週五 Tempo · 週日 LSD」四練節奏｜可自由調整每課距離，每週跑量小計即時連動</div>
+          <div class="card-title">📅 8 週 SUB 50 專項訓練課表（28/12 – 21/2）</div>
+          <div class="card-desc">「3 週建量 → W4 減量 → W5–6 巔峰 → W7–8 賽前減量＋10K 目標日」｜間歇純採 400 / 800 / 1000m｜可自訂每課距離，每週跑量小計即時連動</div>
         </div>
         <div class="tabs" id="planWeekTabs">
-          <button class="tab-btn active" onclick="filterPlan('ALL', this)">全月檢視</button>
-          <button class="tab-btn" onclick="filterPlan('W1', this)">W1 (28/12–3/1)</button>
-          <button class="tab-btn" onclick="filterPlan('W2', this)">W2 (4/1–10/1)</button>
-          <button class="tab-btn" onclick="filterPlan('W3', this)">W3 (11/1–17/1)</button>
-          <button class="tab-btn" onclick="filterPlan('W4', this)">W4 (18/1–24/1)</button>
-          <button class="tab-btn" onclick="filterPlan('W5', this)">W5 (25/1–31/1)</button>
+          <button class="tab-btn active" onclick="filterPlan('ALL', this)">全 8 週</button>
+          <button class="tab-btn" onclick="filterPlan('W1', this)">W1</button>
+          <button class="tab-btn" onclick="filterPlan('W2', this)">W2</button>
+          <button class="tab-btn" onclick="filterPlan('W3', this)">W3</button>
+          <button class="tab-btn" onclick="filterPlan('W4', this)">W4 減量</button>
+          <button class="tab-btn" onclick="filterPlan('W5', this)">W5</button>
+          <button class="tab-btn" onclick="filterPlan('W6', this)">W6 巔峰</button>
+          <button class="tab-btn" onclick="filterPlan('W7', this)">W7</button>
+          <button class="tab-btn" onclick="filterPlan('W8', this)">W8 目標日</button>
         </div>
       </div>
 
       <div class="plan-progress-bar">
-        <strong id="planProgressText">已完成 3 / 20 課（15%）</strong>
-        <div class="plan-bar-track"><div class="plan-bar-fill" id="planBarFill" style="width:15%"></div></div>
-        <span id="planTotalKmText" style="font-weight:700;color:var(--accent-run);">計畫總跑量：142.8 km ｜ 已完成：16.8 km</span>
+        <strong id="planProgressText">8 週進度：已完成 3 / 31 課（10%）</strong>
+        <div class="plan-bar-track"><div class="plan-bar-fill" id="planBarFill" style="width:10%"></div></div>
+        <span id="planTotalKmText" style="font-weight:700;color:var(--accent-run);">計畫總跑量：246.3 km ｜ 已完成：16.8 km</span>
         <button class="btn" style="padding:5px 10px;font-size:12px;" onclick="resetPlanDistances()">↺ 重設預設距離</button>
       </div>
 
@@ -2569,36 +2572,41 @@
       `;
     }
 
-    // --- 1. January 2027 Training Plan ---
+    // --- 1. 8-Week SUB 50 Training Plan (400 / 800 / 1000m Intervals only) ---
     const DIST_OPTIONS = {
       easy: [
-        { label: "3.0 km", km: 3.0 },
         { label: "4.0 km", km: 4.0 },
         { label: "4.5 km", km: 4.5 },
         { label: "5.0 km", km: 5.0 },
         { label: "5.5 km", km: 5.5 },
         { label: "6.0 km", km: 6.0 },
+        { label: "6.5 km", km: 6.5 },
         { label: "7.0 km", km: 7.0 },
+        { label: "7.5 km", km: 7.5 },
         { label: "8.0 km", km: 8.0 }
       ],
       tempo: [
-        { label: "Tempo 3k（總 5.0 km）", km: 5.0 },
-        { label: "Tempo 4k（總 6.0 km）", km: 6.0 },
+        { label: "Tempo 3.5k（總 5.5 km）", km: 5.5 },
+        { label: "Tempo 4.0k（總 6.0 km）", km: 6.0 },
         { label: "Tempo 4.05k（實測 6.3 km）", km: 6.3 },
-        { label: "Tempo 4.5k（總 6.5 km）", km: 6.5 },
-        { label: "Tempo 5k（總 7.0 km）", km: 7.0 },
-        { label: "Tempo 6k（總 8.0 km）", km: 8.0 },
-        { label: "Tempo 7k（總 9.0 km）", km: 9.0 },
-        { label: "Tempo 8k（總 10.0 km）", km: 10.0 }
+        { label: "Tempo 4.0k（總 7.0 km）", km: 7.0 },
+        { label: "Tempo 4.5k（總 7.0 km）", km: 7.0 },
+        { label: "Tempo 5.0k（總 8.0 km）", km: 8.0 },
+        { label: "Tempo 5.5k（總 8.0 km）", km: 8.0 },
+        { label: "Tempo 6.0k（總 9.5 km）", km: 9.5 },
+        { label: "Tempo 7.0k（總 10.0 km）", km: 10.0 }
       ],
       interval: [
+        { label: "3×400m 喚醒（總 4.5 km）", km: 4.5 },
         { label: "4×400m（總 5.0 km）", km: 5.0 },
+        { label: "5×400m（總 5.5 km）", km: 5.5 },
         { label: "6×400m（總 6.0 km）", km: 6.0 },
-        { label: "8×400m（總 7.0 km）", km: 7.0 },
-        { label: "4×800m（總 5.8 km）", km: 5.8 },
-        { label: "5×800m（總 6.5 km）", km: 6.5 },
-        { label: "4×1000m（總 6.5 km）", km: 6.5 },
-        { label: "5×1000m（總 7.5 km）", km: 7.5 }
+        { label: "8×400m（總 6.5 km）", km: 6.5 },
+        { label: "4×800m（總 6.0 km）", km: 6.0 },
+        { label: "5×800m（總 7.0 km）", km: 7.0 },
+        { label: "4×1000m（總 7.0 km）", km: 7.0 },
+        { label: "5×1000m（總 8.0 km）", km: 8.0 },
+        { label: "6×1000m（總 8.5 km）", km: 8.5 }
       ],
       lsd: [
         { label: "LSD 8.0 km", km: 8.0 },
@@ -2610,76 +2618,106 @@
         { label: "LSD 15.0 km", km: 15.0 },
         { label: "LSD 16.0 km", km: 16.0 }
       ],
-      test: [
-        { label: "5K 測驗（總 7.0 km）", km: 7.0 },
-        { label: "5K 測驗（總 9.0 km）", km: 9.0 },
-        { label: "改跑 LSD 10.0 km", km: 10.0 },
-        { label: "改跑 LSD 12.0 km", km: 12.0 },
-        { label: "改跑 LSD 14.0 km", km: 14.0 }
+      race: [
+        { label: "10K 實戰（含熱身緩和 13.0 km）", km: 13.0 },
+        { label: "10K 實戰（含熱身 12.0 km）", km: 12.0 },
+        { label: "10K 實戰（淨 10.0 km）", km: 10.0 }
       ]
     };
 
     const JAN_PLAN = [
       {
         week: "W1",
-        title: "Week 1（28/12 – 3/1）本週收官 · 建立四練節奏",
+        title: "Week 1（28/12 – 3/1）建立基準週",
         focus: "本週已順利完成 Easy、Interval、Tempo 三課，星期日 3/1 以 Zone 2 完成 10K LSD 收官",
         items: [
-          { id: "w1-1229", date: "29/12 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 2, workout: "輕鬆跑（純 Zone 2 有氧打底）", target: "實測 7:09–7:56/km · HR 124–132 bpm（已完成！）" },
-          { id: "w1-1230", date: "30/12 (三)", type: "Interval", pill: "pill-interval", optKey: "interval", defaultIdx: 1, workout: "熱身 0.98k ＋ 間歇主課表 5.06k（移動時間 22:34）", target: "實測最高速 29.4 km/h（已完成！）" },
+          { id: "w1-1229", date: "29/12 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 1, workout: "輕鬆跑（純 Zone 2 有氧打底）", target: "實測 7:09–7:56/km · HR 124–132 bpm（已完成！）" },
+          { id: "w1-1230", date: "30/12 (三)", type: "Interval", pill: "pill-interval", optKey: "interval", defaultIdx: 3, workout: "熱身 0.98k ＋ 間歇主課表 5.06k（移動時間 22:34）", target: "實測最高速 29.4 km/h（已完成！）" },
           { id: "w1-0101", date: "1/1 (五)", type: "Tempo", pill: "pill-tempo", optKey: "tempo", defaultIdx: 2, workout: "熱身 1.27k ＋ Tempo 主課表 ＋ 緩和 1.01k", target: "實測 5:02/km · HR 149 bpm（已完成！）" },
           { id: "w1-0103", date: "3/1 (日)", type: "LSD", pill: "pill-lsd", optKey: "lsd", defaultIdx: 1, workout: "Zone 2 有氧長距離（平路為主，專注穩心率）", target: "6:45–7:20/km · HR 132–145 bpm" }
         ]
       },
       {
         week: "W2",
-        title: "Week 2（4/1 – 10/1）穩固基礎週 · 熟悉配速區間",
-        focus: "週一/四/六完全休息；建立 400m 速度感與節奏耐力",
+        title: "Week 2（4/1 – 10/1）穩步加量週（+12%）",
+        focus: "400m 間歇拉至 8 趟建立速度肌耐力；Tempo 推進至 4.5 km、LSD 增至 11 km",
         items: [
-          { id: "jan-05", date: "5/1 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 3, workout: "輕鬆恢復跑（純 Zone 2，放鬆小腿）", target: "6:50–7:30/km · HR 130–142 bpm" },
-          { id: "jan-06", date: "6/1 (三)", type: "Interval", pill: "pill-interval", optKey: "interval", defaultIdx: 1, workout: "熱身 1.5k ＋ 間歇主課表（組間慢跑/走 200m）＋ 緩和 1k", target: "主課表 4:05–4:15/km · 專注步頻 180+" },
-          { id: "jan-08", date: "8/1 (五)", type: "Tempo", pill: "pill-tempo", optKey: "tempo", defaultIdx: 3, workout: "熱身 1k ＋ Tempo 主課表 ＋ 緩和 1k", target: "4:58–5:05/km · HR 152–164 bpm" },
-          { id: "jan-10", date: "10/1 (日)", type: "LSD", pill: "pill-lsd", optKey: "lsd", defaultIdx: 1, workout: "Zone 2 有氧長距離（維持穩定步頻 168+）", target: "6:40–7:15/km · HR 132–145 bpm" }
+          { id: "w2-0105", date: "5/1 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 3, workout: "輕鬆恢復跑（純 Zone 2，放鬆雙腿）", target: "6:45–7:25/km · HR 130–143 bpm" },
+          { id: "w2-0106", date: "6/1 (三)", type: "Interval", pill: "pill-interval", optKey: "interval", defaultIdx: 4, workout: "熱身 1.5k ＋ 8×400m（組間慢跑/走 200m）＋ 緩和 1k", target: "主課表 4:15–4:25/km · 穩配步頻 180+" },
+          { id: "w2-0108", date: "8/1 (五)", type: "Tempo", pill: "pill-tempo", optKey: "tempo", defaultIdx: 4, workout: "熱身 1.5k ＋ Tempo 4.5 km ＋ 緩和 1k", target: "4:58–5:05/km · HR 152–164 bpm" },
+          { id: "w2-0110", date: "10/1 (日)", type: "LSD", pill: "pill-lsd", optKey: "lsd", defaultIdx: 2, workout: "Zone 2 有氧長距離（維持穩定節奏）", target: "6:40–7:15/km · HR 132–145 bpm" }
         ]
       },
       {
         week: "W3",
-        title: "Week 3（11/1 – 17/1）負荷進階週 · 拉長間歇與 LSD",
-        focus: "間歇拉長至 800m 提升 VO2max；Tempo 推進至 5 km（半場 10K 配速感）",
+        title: "Week 3（11/1 – 17/1）有氧推進週（+12%）",
+        focus: "間歇升級為 5×800m 強化 VO2max；Tempo 達 5.0 km（半程 SUB 50 配速感）",
         items: [
-          { id: "jan-12", date: "12/1 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 5, workout: "輕鬆跑 ＋ 4×80m 輕鬆加速跑（Strides）", target: "6:40–7:15/km · HR 130–143 bpm" },
-          { id: "jan-13", date: "13/1 (三)", type: "Interval", pill: "pill-interval", optKey: "interval", defaultIdx: 4, workout: "熱身 1.5k ＋ 間歇主課表（組間慢跑 400m / 2分半）＋ 緩和 1k", target: "主課表 4:20–4:30/km · 保持後段不掉速" },
-          { id: "jan-15", date: "15/1 (五)", type: "Tempo", pill: "pill-tempo", optKey: "tempo", defaultIdx: 4, workout: "熱身 1k ＋ Tempo 主課表 ＋ 緩和 1k", target: "4:55–5:02/km · HR 155–166 bpm" },
-          { id: "jan-17", date: "17/1 (日)", type: "LSD", pill: "pill-lsd", optKey: "lsd", defaultIdx: 3, workout: "Zone 2 長距離進階（建議攜帶水或膠）", target: "6:40–7:15/km · HR 133–146 bpm" }
+          { id: "w3-0112", date: "12/1 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 5, workout: "輕鬆跑 ＋ 4×80m 輕鬆加速跑（Strides）", target: "6:40–7:15/km · HR 130–143 bpm" },
+          { id: "w3-0113", date: "13/1 (三)", type: "Interval", pill: "pill-interval", optKey: "interval", defaultIdx: 6, workout: "熱身 1.5k ＋ 5×800m（組間慢跑 400m / 2分半）＋ 緩和 1.5k", target: "主課表 4:35–4:45/km · 後段不掉速" },
+          { id: "w3-0115", date: "15/1 (五)", type: "Tempo", pill: "pill-tempo", optKey: "tempo", defaultIdx: 5, workout: "熱身 1.5k ＋ Tempo 5.0 km ＋ 緩和 1.5k", target: "4:58–5:02/km · HR 155–166 bpm" },
+          { id: "w3-0117", date: "17/1 (日)", type: "LSD", pill: "pill-lsd", optKey: "lsd", defaultIdx: 3, workout: "Zone 2 長距離推進（建議補水）", target: "6:40–7:15/km · HR 133–146 bpm" }
         ]
       },
       {
         week: "W4",
-        title: "Week 4（18/1 – 24/1）強度高峰週 · 1000m 經典課表",
-        focus: "全月最高負荷週：4×1000m ＋ 6 km Tempo，為 SUB 50 奠定強大心肺支撐",
+        title: "Week 4（18/1 – 24/1）減量恢復週 Deload（防傷關鍵！）",
+        focus: "絕不能省略！同步降量與降強度，讓肌肉與肌腱修復，把前 3 週訓練轉化為真實體能",
         items: [
-          { id: "jan-19", date: "19/1 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 5, workout: "輕鬆跑（嚴守低心率，為週三存體力）", target: "6:40–7:20/km · HR 130–143 bpm" },
-          { id: "jan-20", date: "20/1 (三)", type: "Interval", pill: "pill-interval", optKey: "interval", defaultIdx: 5, workout: "熱身 1.5k ＋ 間歇主課表（組間慢跑/走 3 分鐘）＋ 緩和 1k", target: "主課表 4:25–4:35/km · 均速穩定最重要" },
-          { id: "jan-22", date: "22/1 (五)", type: "Tempo", pill: "pill-tempo", optKey: "tempo", defaultIdx: 5, workout: "熱身 1k ＋ Tempo 主課表（可拆 2×3k 休 2 分）＋ 緩和 1k", target: "4:58–5:05/km · HR 156–168 bpm" },
-          { id: "jan-24", date: "24/1 (日)", type: "LSD", pill: "pill-lsd", optKey: "lsd", defaultIdx: 4, workout: "Zone 2 長距離（最後 2 km 可自然微加速至 6:00/km）", target: "前段 6:40–7:15/km · HR &lt; 148" }
+          { id: "w4-0119", date: "19/1 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 2, workout: "輕鬆恢復跑（嚴守低心率，完全放鬆）", target: "6:50–7:30/km · HR 128–140 bpm" },
+          { id: "w4-0120", date: "20/1 (三)", type: "Interval", pill: "pill-interval", optKey: "interval", defaultIdx: 2, workout: "輕快維持跑：熱身 1.5k ＋ 5×400m（休 200m）＋ 緩和 1.5k", target: "4:20–4:30/km · 保持輕快不力竭" },
+          { id: "w4-0122", date: "22/1 (五)", type: "Tempo", pill: "pill-tempo", optKey: "tempo", defaultIdx: 1, workout: "熱身 1k ＋ 輕 Tempo 4.0 km ＋ 緩和 1k", target: "5:00–5:05/km · 輕鬆可控" },
+          { id: "w4-0124", date: "24/1 (日)", type: "LSD", pill: "pill-lsd", optKey: "lsd", defaultIdx: 1, workout: "減量版 Zone 2 有氧長距離", target: "6:45–7:20/km · HR 132–144 bpm" }
         ]
       },
       {
         week: "W5",
-        title: "Week 5（25/1 – 31/1）減量恢復 ＋ 5K 驗收測試週",
-        focus: "跑量下修約 25% 讓身體超補償吸收，週日 31/1 進行 5K 測驗檢視 SUB 50 進度！",
+        title: "Week 5（25/1 – 31/1）專項強化週",
+        focus: "正式進入 1000m 專項間歇（5×1000m @ 4:45/km）＋ Tempo 5.5 km；若腿緊可微調 Easy 距離",
         items: [
-          { id: "jan-26", date: "26/1 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 3, workout: "輕鬆恢復跑（純放鬆，檢視雙腿疲勞度）", target: "6:50–7:30/km · HR 128–140 bpm" },
-          { id: "jan-27", date: "27/1 (三)", type: "Interval", pill: "pill-interval", optKey: "interval", defaultIdx: 0, workout: "減量輕間歇：熱身 1.5k ＋ 主課表 ＋ 緩和 1.5k", target: "4:15–4:25/km · 保持腳步輕快不力竭" },
-          { id: "jan-29", date: "29/1 (五)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 2, workout: "賽前喚醒跑 ＋ 3×100m 加速跑（替代 Tempo 存體力）", target: "6:40–7:10/km · 輕鬆流汗即可" },
-          { id: "jan-31", date: "31/1 (日)", type: "5K 測驗 / LSD", pill: "pill-test", optKey: "test", defaultIdx: 1, workout: "🌟 5K 驗收測驗（含熱身/緩和）或改跑輕鬆 LSD", target: "目標 5K &lt; 24:15（均速 4:50/km）即穩握 SUB 50！" }
+          { id: "w5-0126", date: "26/1 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 6, workout: "有氧輕鬆跑（如感到疲勞可用右側選單縮至 5.5–6 km）", target: "6:40–7:15/km · HR 130–144 bpm" },
+          { id: "w5-0127", date: "27/1 (三)", type: "Interval", pill: "pill-interval", optKey: "interval", defaultIdx: 8, workout: "熱身 1.5k ＋ 5×1000m（組間慢跑/走 2.5–3 分）＋ 緩和 1.5k", target: "主課表 4:45/km · 10K 專項配速節奏" },
+          { id: "w5-0129", date: "29/1 (五)", type: "Tempo", pill: "pill-tempo", optKey: "tempo", defaultIdx: 6, workout: "熱身 1.5k ＋ Tempo 5.5 km ＋ 緩和 1k", target: "5:00/km · HR 156–168 bpm" },
+          { id: "w5-0131", date: "31/1 (日)", type: "LSD", pill: "pill-lsd", optKey: "lsd", defaultIdx: 4, workout: "Zone 2 長距離耐力跑（13 km）", target: "6:40–7:15/km · HR 133–146 bpm" }
+        ]
+      },
+      {
+        week: "W6",
+        title: "Week 6（1/2 – 7/2）巔峰週 Peak Week",
+        focus: "全週期最高負荷！6×1000m ＋ 6 km 目標配速模擬跑 ＋ 14 km LSD（完訓即具備 SUB 50 實力）",
+        items: [
+          { id: "w6-0202", date: "2/2 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 7, workout: "有氧輕鬆跑（若疲勞可優先縮減本課至 5.5–6 km 保主課）", target: "6:40–7:15/km · HR 130–144 bpm" },
+          { id: "w6-0203", date: "3/2 (三)", type: "Interval", pill: "pill-interval", optKey: "interval", defaultIdx: 9, workout: "熱身 1.5k ＋ 6×1000m（組間休 2.5–3 分）＋ 緩和 1k", target: "主課表 4:45/km · 模擬 10K 後段抗疲勞" },
+          { id: "w6-0205", date: "5/2 (五)", type: "Tempo", pill: "pill-tempo", optKey: "tempo", defaultIdx: 7, workout: "熱身 2k ＋ Tempo 6.0 km（或 2×3 km 模擬跑）＋ 緩和 1.5k", target: "5:00/km · 精準鎖定目標配速感" },
+          { id: "w6-0207", date: "7/2 (日)", type: "LSD", pill: "pill-lsd", optKey: "lsd", defaultIdx: 5, workout: "全週期最長 LSD（14 km，末 2 km 可自然微加速）", target: "前 12k 6:40–7:15/km · HR &lt; 148" }
+        ]
+      },
+      {
+        week: "W7",
+        title: "Week 7（8/2 – 14/2）賽前減量 Taper 1（-20%）",
+        focus: "開始減量釋放疲勞，4×1000m 保持速度神經敏銳度，切忌貪快或加量",
+        items: [
+          { id: "w7-0209", date: "9/2 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 5, workout: "輕鬆恢復跑（感受雙腿開始變輕盈）", target: "6:40–7:15/km · HR 130–142 bpm" },
+          { id: "w7-0210", date: "10/2 (三)", type: "Interval", pill: "pill-interval", optKey: "interval", defaultIdx: 7, workout: "熱身 1.5k ＋ 4×1000m（維持速度感，不拼極限）＋ 緩和 1.5k", target: "4:45/km · 留有餘力完成" },
+          { id: "w7-0212", date: "12/2 (五)", type: "Tempo", pill: "pill-tempo", optKey: "tempo", defaultIdx: 3, workout: "熱身 1.5k ＋ Tempo 4.0 km ＋ 緩和 1.5k", target: "5:00/km · 輕鬆順暢鎖定配速" },
+          { id: "w7-0214", date: "14/2 (日)", type: "LSD", pill: "pill-lsd", optKey: "lsd", defaultIdx: 2, workout: "減量版 Zone 2 有氧長距離", target: "6:40–7:15/km · HR 130–144 bpm" }
+        ]
+      },
+      {
+        week: "W8",
+        title: "Week 8（15/2 – 21/2）比賽／驗收週 Race Week 🏆",
+        focus: "週五、週六完全休息儲備肝醣與能量，星期日 21/2 迎戰 10K SUB 50！",
+        items: [
+          { id: "w8-0216", date: "16/2 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 2, workout: "賽前輕鬆跑（保持血液循環，勿操勞）", target: "6:45–7:20/km · HR &lt; 140 bpm" },
+          { id: "w8-0218", date: "18/2 (四)", type: "喚醒跑", pill: "pill-interval", optKey: "interval", defaultIdx: 0, workout: "賽前喚醒跑：熱身 2k ＋ 3×400m @ 5:00/km 找感覺 ＋ 緩和 1.3k（週五六全休）", target: "主課 5:00/km · 輕快收工" },
+          { id: "w8-0221", date: "21/2 (日)", type: "🏆 10K 目標日", pill: "pill-test", optKey: "race", defaultIdx: 0, workout: "🏆 10K SUB 50 實戰日（熱身 2k ＋ 10K 全力穩配 ＋ 緩和 1k）", target: "前 5k 穩守 5:00/km，後 5k 順勢推進 → 目標 &lt; 50:00！" }
         ]
       }
     ];
 
     let currentPlanFilter = "ALL";
-    const STORAGE_KEY = "jan2027_plan_checks_v2";
-    const DIST_STORAGE_KEY = "jan2027_plan_dists_v1";
+    const STORAGE_KEY = "sub50_8w_plan_checks_v1";
+    const DIST_STORAGE_KEY = "sub50_8w_plan_dists_v1";
 
     function loadPlanChecks() {
       const defaults = { "w1-1229": true, "w1-1230": true, "w1-0101": true };
@@ -2735,7 +2773,7 @@
       }));
 
       const pct = Math.round((doneItems / totalItems) * 100);
-      document.getElementById("planProgressText").textContent = `1 月課表進度：已完成 ${doneItems} / ${totalItems} 課（${pct}%）`;
+      document.getElementById("planProgressText").textContent = `8 週課表進度：已完成 ${doneItems} / ${totalItems} 課（${pct}%）`;
       document.getElementById("planBarFill").style.width = `${pct}%`;
       document.getElementById("planTotalKmText").textContent = `計畫總跑量：${totalPlannedKm.toFixed(1)} km ｜ 已完成：${totalDoneKm.toFixed(1)} km`;
 
