@@ -829,45 +829,45 @@
     <section class="card" id="progress">
       <div class="card-header">
         <div>
-          <div class="card-title">🚀 跑步進步追蹤中心（配速 × 距離 × 有氧效率）</div>
-          <div class="card-desc">預設自動過濾 &lt; 2 km 短程熱身/緩和，讓真正的課表進步趨勢一目了然</div>
+          <div class="card-title">🚀 跑步進步追蹤中心（同類課表：配速 × 心率對比）</div>
+          <div class="card-desc">「Tempo 比 Tempo、Easy 比 Easy、Interval 比 Interval」｜同心率跑更快、或同配速心率更低，就是最真實的進步！</div>
         </div>
         <div class="tabs" id="runFilterTabs">
-          <button class="tab-btn active" onclick="setRunFilter('main', this)">🎯 主課表 (≥ 2 km)</button>
-          <button class="tab-btn" onclick="setRunFilter('fast', this)">⚡ 速度／節奏 (&lt; 5:45)</button>
-          <button class="tab-btn" onclick="setRunFilter('easy', this)">🟢 有氧／輕鬆 (≥ 5:45)</button>
-          <button class="tab-btn" onclick="setRunFilter('all', this)">📋 全部 37 次</button>
+          <button class="tab-btn active" onclick="setRunFilter('tempo', this)">🟠 Tempo / 比賽（4:45–5:45）</button>
+          <button class="tab-btn" onclick="setRunFilter('easy', this)">🟢 Easy / 有氧（≥ 5:45）</button>
+          <button class="tab-btn" onclick="setRunFilter('interval', this)">🔴 Interval（&lt; 4:45）</button>
+          <button class="tab-btn" onclick="setRunFilter('main', this)">🎯 全部主課表（≥ 2 km）</button>
         </div>
       </div>
 
       <!-- Monthly Stage Comparison Cards -->
       <div class="stage-grid" id="stageComparison"></div>
 
-      <!-- Dual Clean Charts -->
+      <!-- Dual Intuitive Charts: Pace vs HR Trend + Pace-HR Quadrant -->
       <div class="charts-stack">
         <div class="chart-panel">
-          <div class="chart-panel-title">📈 主課表配速演進 & 距離柱狀圖（附 SUB 50 / SUB 45 目標線）</div>
-          <div class="chart-panel-sub">折線越往上代表配速越快；半透明藍柱代表單次距離（km）</div>
+          <div class="chart-panel-title" id="pacePanelTitle">📈 同類課表：配速 vs 平均心率演進</div>
+          <div class="chart-panel-sub">藍線越往上＝配速越快｜紅線越往下＝心率越省力（兩條線「上藍下紅」拉開代表進步！）</div>
           <div class="chart-wrap">
             <canvas id="paceChart"></canvas>
           </div>
           <div class="chart-legend-strip">
-            <span class="legend-item"><span class="legend-dot" style="background:#f43f5e"></span>間歇 &lt; 4:45/km</span>
-            <span class="legend-item"><span class="legend-dot" style="background:#fb923c"></span>節奏 4:45–5:35/km</span>
-            <span class="legend-item"><span class="legend-dot" style="background:#38bdf8"></span>穩態 5:35–6:30/km</span>
-            <span class="legend-item"><span class="legend-dot" style="background:#4ade80"></span>輕鬆 &gt; 6:30/km</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#38bdf8"></span>平均配速 (min/km，越上越快)</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#f43f5e"></span>平均心率 (bpm，越下越省力)</span>
+            <span class="legend-item"><span class="legend-dot" style="background:rgba(56,189,248,0.28)"></span>距離 (km)</span>
           </div>
         </div>
 
         <div class="chart-panel">
-          <div class="chart-panel-title">💓 有氧效率指數 & 心率追蹤（越高越強！）</div>
-          <div class="chart-panel-sub">效率指數 = 速度(m/min) ÷ 平均心率｜代表「每跳一下心臟能前進多遠」</div>
+          <div class="chart-panel-title" id="scatterPanelTitle">🎯 配速 × 心率散點對比（越往左上角越強！）</div>
+          <div class="chart-panel-sub">橫軸＝平均心率（越左越低）｜縱軸＝平均配速（越上越快）｜亮色點為最近期紀錄</div>
           <div class="chart-wrap">
-            <canvas id="efficiencyChart"></canvas>
+            <canvas id="scatterChart"></canvas>
           </div>
           <div class="chart-legend-strip">
-            <span class="legend-item"><span class="legend-dot" style="background:#2dd4bf"></span>有氧效率指數（越高越好）</span>
-            <span class="legend-item"><span class="legend-dot" style="background:#f43f5e"></span>平均心率 (bpm)</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#4ade80"></span>最新紀錄（2027/1）</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#38bdf8"></span>近期紀錄（2026/12）</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#94a3b8"></span>早期紀錄（2026/4–11）</span>
           </div>
         </div>
       </div>
@@ -979,8 +979,8 @@
               <th onclick="sortTable('duration_sec')">時長 ↕</th>
               <th onclick="sortTable('pace_sec')">配速 ↕</th>
               <th onclick="sortTable('avg_hr')">平均/最高心率 ↕</th>
+              <th>心率區間</th>
               <th onclick="sortTable('cadence')">步頻 ↕</th>
-              <th onclick="sortTable('eff')">效率指數 ↕</th>
               <th>備註</th>
             </tr>
           </thead>
@@ -2828,10 +2828,19 @@
       }).join("");
     }
 
-    // --- 2. Running Progress Center (Stage Cards + Dual Charts) ---
-    let currentRunFilter = "main";
+    // --- 2. Running Progress Center (Same-Type Pace vs HR Comparison) ---
+    let currentRunFilter = "tempo";
     let paceChartInst = null;
-    let effChartInst = null;
+    let scatterChartInst = null;
+
+    function getHrZone(hr) {
+      if (!hr) return "--";
+      if (hr < 134) return "Z1";
+      if (hr < 148) return "Z2";
+      if (hr < 161) return "Z3";
+      if (hr < 175) return "Z4";
+      return "Z5";
+    }
 
     function getThemeColors() {
       const isLight = document.documentElement.getAttribute("data-theme") === "light";
@@ -2855,8 +2864,8 @@
         const avgPace = mainM.length ? mainM.reduce((a, b) => a + b.pace_sec, 0) / mainM.length : null;
         const hrs = mainM.filter(r => r.avg_hr).map(r => r.avg_hr);
         const avgHr = hrs.length ? hrs.reduce((a, b) => a + b, 0) / hrs.length : null;
-        const effs = mainM.filter(r => r.eff).map(r => r.eff);
-        const avgEff = effs.length ? effs.reduce((a, b) => a + b, 0) / effs.length : null;
+        const cads = mainM.filter(r => r.cadence).map(r => r.cadence);
+        const avgCad = cads.length ? cads.reduce((a, b) => a + b, 0) / cads.length : null;
         const maxDist = mainM.length ? Math.max(...mainM.map(r => r.dist_km)) : 0;
 
         return `
@@ -2868,8 +2877,8 @@
             <div class="stage-main">${totalKm.toFixed(1)} <span style="font-size:13px;font-weight:600;color:var(--text-muted)">km</span></div>
             <div class="stage-metrics">
               • 主課均速：<strong>${avgPace ? fmtPace(avgPace) : "--"}</strong><br/>
-              • 平均心率：<strong>${avgHr ? Math.round(avgHr) + " bpm" : "--"}</strong> ｜ 效率：<strong>${avgEff ? avgEff.toFixed(2) : "--"}</strong><br/>
-              • 單次最長：<strong>${maxDist.toFixed(2)} km</strong>
+              • 平均心率：<strong>${avgHr ? Math.round(avgHr) + " bpm (" + getHrZone(avgHr) + ")" : "--"}</strong><br/>
+              • 步頻 / 最長：<strong>${avgCad ? Math.round(avgCad) + " spm" : "--"}</strong> / <strong>${maxDist.toFixed(2)} km</strong>
             </div>
           </div>
         `;
@@ -2886,22 +2895,35 @@
     }
 
     function getFilteredRuns() {
-      const valid = RUN_DATA.filter(r => r.pace_sec);
-      if (currentRunFilter === "main") return valid.filter(r => r.dist_km >= 2.0);
-      if (currentRunFilter === "fast") return valid.filter(r => r.dist_km >= 2.0 && r.pace_sec < 345);
-      if (currentRunFilter === "easy") return valid.filter(r => r.dist_km >= 2.0 && r.pace_sec >= 345);
+      const valid = RUN_DATA.filter(r => r.pace_sec && r.dist_km >= 2.0);
+      if (currentRunFilter === "tempo") return valid.filter(r => r.pace_sec >= 285 && r.pace_sec <= 345);
+      if (currentRunFilter === "easy") return valid.filter(r => r.pace_sec > 345);
+      if (currentRunFilter === "interval") return valid.filter(r => r.pace_sec < 285);
       return valid;
     }
 
     function buildRunningCharts() {
       const runs = getFilteredRuns();
-      const labels = runs.map(r => fmtDM(r.date));
+      const titleMap = {
+        tempo: "🟠 Tempo / 比賽課表（4:45–5:45/km）",
+        easy: "🟢 Easy / 有氧慢跑（≥ 5:45/km）",
+        interval: "🔴 Interval / 間歇速度（< 4:45/km）",
+        main: "🎯 全部主課表（≥ 2 km）"
+      };
+      document.getElementById("pacePanelTitle").textContent = `📈 ${titleMap[currentRunFilter]}：配速 vs 心率演進（共 ${runs.length} 次）`;
+      document.getElementById("scatterPanelTitle").textContent = `🎯 ${titleMap[currentRunFilter]}：配速 × 心率對比（越往左上越強！）`;
+
+      const labels = runs.map(r => `${fmtDM(r.date)} (${r.dist_km.toFixed(1)}k)`);
       const pacesMin = runs.map(r => +(r.pace_sec / 60).toFixed(2));
-      const dists = runs.map(r => r.dist_km);
-      const pointColors = runs.map(r => classifyRun(r).color);
+      const hrs = runs.map(r => r.avg_hr);
       const tc = getThemeColors();
 
-      // Custom plugin to draw SUB 50 (5:00) & SUB 45 (4:30) horizontal target lines
+      // Dynamic Y bounds for clarity per category
+      let pMin = 3.8, pMax = 8.8;
+      if (currentRunFilter === "tempo") { pMin = 4.6; pMax = 6.0; }
+      else if (currentRunFilter === "easy") { pMin = 5.5; pMax = 10.6; }
+      else if (currentRunFilter === "interval") { pMin = 3.8; pMax = 4.8; }
+
       const goalLinesPlugin = {
         id: "goalLines",
         afterDatasetsDraw(chart) {
@@ -2914,7 +2936,7 @@
             ctx.beginPath();
             ctx.setLineDash([6, 4]);
             ctx.strokeStyle = color;
-            ctx.lineWidth = 1.5;
+            ctx.lineWidth = 1.4;
             ctx.moveTo(left, y);
             ctx.lineTo(right, y);
             ctx.stroke();
@@ -2923,150 +2945,40 @@
             ctx.fillText(text, left + 6, y - 5);
             ctx.restore();
           };
-          drawLine(5.0, "#38bdf8", "SUB 50 目標線 (5:00/km)");
-          drawLine(4.5, "rgba(251, 146, 60, 0.85)", "SUB 45 目標線 (4:30/km)");
+          drawLine(5.0, "#38bdf8", "SUB 50 目標配速 (5:00/km)");
+          drawLine(4.5, "rgba(251, 146, 60, 0.85)", "SUB 45 目標配速 (4:30/km)");
         }
       };
 
       if (paceChartInst) paceChartInst.destroy();
       paceChartInst = new Chart(document.getElementById("paceChart"), {
+        type: "line",
         data: {
           labels,
           datasets: [
             {
-              type: "bar",
-              label: "距離 (km)",
-              data: dists,
-              backgroundColor: "rgba(56, 189, 248, 0.16)",
-              borderColor: "rgba(56, 189, 248, 0.35)",
-              borderWidth: 1,
-              borderRadius: 4,
-              yAxisID: "yDist",
-              maxBarThickness: 22
-            },
-            {
-              type: "line",
               label: "平均配速",
               data: pacesMin,
-              borderColor: "#94a3b8",
-              borderWidth: 2,
-              tension: 0.2,
+              borderColor: "#38bdf8",
+              backgroundColor: "rgba(56, 189, 248, 0.14)",
+              borderWidth: 2.8,
+              tension: 0.22,
               pointRadius: runs.map(r => r.date.startsWith("2027") ? 7.5 : 5.5),
-              pointBackgroundColor: pointColors,
+              pointBackgroundColor: runs.map(r => r.date.startsWith("2027") ? "#4ade80" : "#38bdf8"),
               pointBorderColor: "#0b1120",
               pointBorderWidth: 1.5,
               yAxisID: "yPace"
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: { mode: "index", intersect: false },
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              callbacks: {
-                title: items => {
-                  const r = runs[items[0].dataIndex];
-                  return `${fmtDM(r.date, true, true)}（${classifyRun(r).label}）`;
-                },
-                label: ctx => {
-                  const r = runs[ctx.dataIndex];
-                  if (ctx.datasetIndex === 0) return ` 距離：${r.dist_km.toFixed(2)} km · 時長 ${fmtDuration(r.duration_sec)}`;
-                  return ` 配速：${fmtPace(r.pace_sec)}${r.avg_hr ? ` · 心率 ${r.avg_hr} bpm` : ""}`;
-                }
-              }
-            }
-          },
-          scales: {
-            x: { ticks: { color: tc.text, maxRotation: 45 }, grid: { display: false } },
-            yPace: {
-              type: "linear",
-              position: "left",
-              reverse: true,
-              min: 3.7,
-              max: 9.0,
-              ticks: {
-                color: "#38bdf8",
-                callback: v => `${Math.floor(v)}:${String(Math.round((v % 1)*60)).padStart(2,'0')}`
-              },
-              grid: { color: tc.grid },
-              title: { display: true, text: "配速 (越上方越快)", color: "#38bdf8" }
-            },
-            yDist: {
-              type: "linear",
-              position: "right",
-              min: 0,
-              max: 12,
-              ticks: { color: tc.text },
-              grid: { display: false },
-              title: { display: true, text: "距離 (km)", color: tc.text }
-            }
-          }
-        },
-        plugins: [goalLinesPlugin]
-      });
-
-      // Chart 2: Aerobic Efficiency & HR (with Garmin Z2=148 & Z4=161 reference lines)
-      const effRuns = runs.filter(r => r.eff && r.avg_hr);
-      const effLabels = effRuns.map(r => fmtDM(r.date));
-      const effVals = effRuns.map(r => r.eff);
-      const hrVals = effRuns.map(r => r.avg_hr);
-
-      const hrZonesPlugin = {
-        id: "hrZoneLines",
-        afterDatasetsDraw(chart) {
-          const { ctx, chartArea: { left, right }, scales: { yHR } } = chart;
-          if (!yHR) return;
-          const drawHrLine = (val, color, text) => {
-            const y = yHR.getPixelForValue(val);
-            if (y < chart.chartArea.top || y > chart.chartArea.bottom) return;
-            ctx.save();
-            ctx.beginPath();
-            ctx.setLineDash([5, 4]);
-            ctx.strokeStyle = color;
-            ctx.lineWidth = 1.3;
-            ctx.moveTo(left, y);
-            ctx.lineTo(right, y);
-            ctx.stroke();
-            ctx.fillStyle = color;
-            ctx.font = "700 10.5px sans-serif";
-            ctx.textAlign = "right";
-            ctx.fillText(text, right - 6, y - 4);
-            ctx.restore();
-          };
-          drawHrLine(148, "rgba(74, 222, 128, 0.85)", "Z2 上限 148 bpm");
-          drawHrLine(161, "rgba(251, 146, 60, 0.85)", "Z4 閾值 161 bpm");
-        }
-      };
-
-      if (effChartInst) effChartInst.destroy();
-      effChartInst = new Chart(document.getElementById("efficiencyChart"), {
-        type: "line",
-        data: {
-          labels: effLabels,
-          datasets: [
-            {
-              label: "有氧效率指數 (m/拍)",
-              data: effVals,
-              borderColor: "#2dd4bf",
-              backgroundColor: "rgba(45, 212, 191, 0.14)",
-              fill: true,
-              tension: 0.25,
-              borderWidth: 2.5,
-              pointRadius: effRuns.map(r => r.date.startsWith("2027") ? 7 : 4.5),
-              pointBackgroundColor: effRuns.map(r => r.date.startsWith("2027") ? "#4ade80" : "#2dd4bf"),
-              yAxisID: "yEff"
             },
             {
               label: "平均心率 (bpm)",
-              data: hrVals,
+              data: hrs,
               borderColor: "#f43f5e",
               borderDash: [5, 4],
-              borderWidth: 1.8,
-              tension: 0.25,
-              pointRadius: 3.5,
+              borderWidth: 2.2,
+              tension: 0.22,
+              pointRadius: 4.5,
+              pointBackgroundColor: "#f43f5e",
+              spanGaps: true,
               yAxisID: "yHR"
             }
           ]
@@ -3080,39 +2992,148 @@
             tooltip: {
               callbacks: {
                 title: items => {
-                  const r = effRuns[items[0].dataIndex];
-                  return `${fmtDM(r.date, true)} · ${r.dist_km.toFixed(2)} km @ ${fmtPace(r.pace_sec)}`;
+                  const r = runs[items[0].dataIndex];
+                  return `${fmtDM(r.date, true)} · ${r.dist_km.toFixed(2)} km（${fmtDuration(r.duration_sec)}）`;
                 },
                 label: ctx => {
-                  const r = effRuns[ctx.dataIndex];
-                  if (ctx.datasetIndex === 0) return ` 有氧效率：${r.eff.toFixed(2)} m/拍`;
-                  const z = r.avg_hr < 134 ? "Z1" : r.avg_hr < 148 ? "Z2" : r.avg_hr < 161 ? "Z3" : r.avg_hr < 175 ? "Z4" : "Z5";
-                  return ` 平均心率：${r.avg_hr} bpm（Garmin ${z}｜最高 ${r.max_hr || "--"}）`;
+                  const r = runs[ctx.dataIndex];
+                  if (ctx.datasetIndex === 0) return ` 配速：${fmtPace(r.pace_sec)}${r.cadence ? ` · 步頻 ${r.cadence} spm` : ""}`;
+                  return r.avg_hr ? ` 心率：${r.avg_hr} bpm（Garmin ${getHrZone(r.avg_hr)}｜最高 ${r.max_hr || "--"}）` : " 心率：無紀錄";
                 }
               }
             }
           },
           scales: {
-            x: { ticks: { color: tc.text, maxRotation: 45 }, grid: { display: false } },
-            yEff: {
+            x: { ticks: { color: tc.text, maxRotation: 38 }, grid: { display: false } },
+            yPace: {
               type: "linear",
               position: "left",
-              ticks: { color: "#2dd4bf" },
+              reverse: true,
+              min: pMin,
+              max: pMax,
+              ticks: {
+                color: "#38bdf8",
+                callback: v => `${Math.floor(v)}:${String(Math.round((v % 1)*60)).padStart(2,'0')}`
+              },
               grid: { color: tc.grid },
-              title: { display: true, text: "效率指數 (越高越強)", color: "#2dd4bf" }
+              title: { display: true, text: "配速 (越上方越快)", color: "#38bdf8" }
             },
             yHR: {
               type: "linear",
               position: "right",
               min: 115,
-              max: 188,
+              max: 185,
               ticks: { color: "#f43f5e" },
               grid: { display: false },
-              title: { display: true, text: "心率 (bpm)", color: "#f43f5e" }
+              title: { display: true, text: "平均心率 (bpm)", color: "#f43f5e" }
             }
           }
         },
-        plugins: [hrZonesPlugin]
+        plugins: [goalLinesPlugin]
+      });
+
+      // Chart 2: Intuitive Pace vs HR Scatter (Top-Left = Faster Pace + Lower HR = Stronger!)
+      const hrRuns = runs.filter(r => r.avg_hr);
+      const scatterPts = hrRuns.map(r => ({
+        x: r.avg_hr,
+        y: +(r.pace_sec / 60).toFixed(2),
+        rObj: r
+      }));
+      const ptColors = hrRuns.map(r => {
+        if (r.date.startsWith("2027")) return "#4ade80";
+        if (r.ym === "2026-12") return "#38bdf8";
+        return "#94a3b8";
+      });
+
+      const scatterLabelsPlugin = {
+        id: "scatterLabels",
+        afterDatasetsDraw(chart) {
+          const { ctx, chartArea: { top, bottom, left, right }, scales: { x, y } } = chart;
+          // Draw Z2=148 and Z4=161 vertical lines
+          const drawVLine = (val, color, label) => {
+            const px = x.getPixelForValue(val);
+            if (px < left || px > right) return;
+            ctx.save();
+            ctx.beginPath();
+            ctx.setLineDash([4, 4]);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1.2;
+            ctx.moveTo(px, top);
+            ctx.lineTo(px, bottom);
+            ctx.stroke();
+            ctx.fillStyle = color;
+            ctx.font = "700 10px sans-serif";
+            ctx.fillText(label, px + 4, top + 12);
+            ctx.restore();
+          };
+          drawVLine(148, "rgba(74, 222, 128, 0.75)", "Z2上限 148");
+          drawVLine(161, "rgba(251, 146, 60, 0.75)", "Z4閾值 161");
+
+          // Draw date labels next to points
+          const meta = chart.getDatasetMeta(0);
+          ctx.save();
+          ctx.font = "700 10.5px sans-serif";
+          meta.data.forEach((pt, idx) => {
+            const r = hrRuns[idx];
+            ctx.fillStyle = r.date.startsWith("2027") ? "#4ade80" : tc.text;
+            ctx.fillText(fmtDM(r.date), pt.x + 8, pt.y + 3);
+          });
+          ctx.restore();
+        }
+      };
+
+      if (scatterChartInst) scatterChartInst.destroy();
+      scatterChartInst = new Chart(document.getElementById("scatterChart"), {
+        type: "scatter",
+        data: {
+          datasets: [{
+            label: "心率 vs 配速",
+            data: scatterPts,
+            backgroundColor: ptColors,
+            borderColor: "#0b1120",
+            borderWidth: 1.5,
+            pointRadius: hrRuns.map(r => Math.max(5.5, Math.min(11, r.dist_km * 1.15)))
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => {
+                  const r = ctx.raw.rObj;
+                  return [
+                    `${fmtDM(r.date, true)} · ${r.dist_km.toFixed(2)} km`,
+                    `配速：${fmtPace(r.pace_sec)} ｜ 心率：${r.avg_hr} bpm (${getHrZone(r.avg_hr)})`
+                  ];
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: 118,
+              max: 185,
+              ticks: { color: tc.text },
+              grid: { color: tc.grid },
+              title: { display: true, text: "平均心率 bpm（越往左越低心率）", color: tc.text }
+            },
+            y: {
+              reverse: true,
+              min: pMin,
+              max: pMax,
+              ticks: {
+                color: "#38bdf8",
+                callback: v => `${Math.floor(v)}:${String(Math.round((v % 1)*60)).padStart(2,'0')}`
+              },
+              grid: { color: tc.grid },
+              title: { display: true, text: "平均配速（越往上越快）", color: "#38bdf8" }
+            }
+          }
+        },
+        plugins: [scatterLabelsPlugin]
       });
     }
 
@@ -3237,8 +3258,8 @@
             <td>${fmtDuration(r.duration_sec)}</td>
             <td><strong>${fmtPace(r.pace_sec, r.type)}</strong></td>
             <td>${hrText}</td>
+            <td><strong>${getHrZone(r.avg_hr)}</strong></td>
             <td>${r.cadence ? r.cadence + " spm" : "--"}</td>
-            <td>${r.eff ? `<strong style="color:var(--accent-row)">${r.eff.toFixed(2)}</strong>` : "--"}</td>
             <td>${r.note ? `<span class="note-pill">${r.note}</span>` : ""}</td>
           </tr>
         `;
