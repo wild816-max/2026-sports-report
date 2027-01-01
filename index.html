@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026–2027 運動全記錄 · 10K 進階目標與 1 月課表</title>
+  <title>跑步訓練與進度中心 · 10K SUB 50 → SUB 40</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root {
@@ -68,7 +68,7 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       padding-bottom: 20px;
       border-bottom: 1px solid var(--border);
     }
@@ -77,11 +77,11 @@
       align-items: center;
       gap: 8px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent-row);
-      background: rgba(45, 212, 191, 0.12);
+      color: var(--accent-run);
+      background: rgba(56, 189, 248, 0.14);
       padding: 5px 12px;
       border-radius: 999px;
       margin-bottom: 10px;
@@ -99,7 +99,7 @@
     }
     .hero-actions {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
       flex-wrap: wrap;
     }
@@ -107,7 +107,7 @@
       background: var(--bg-card);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 9px 15px;
+      padding: 8px 14px;
       border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
@@ -123,18 +123,13 @@
       border-color: var(--accent-run);
     }
 
-    /* New Update Callout */
+    /* Update Banner */
     .update-banner {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(45, 212, 191, 0.09));
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(74, 222, 128, 0.09));
       border: 1px solid rgba(56, 189, 248, 0.3);
       border-radius: 14px;
       padding: 14px 18px;
       margin-bottom: 22px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
       font-size: 13.5px;
     }
     .update-banner strong { color: var(--accent-run); }
@@ -142,15 +137,15 @@
     /* KPI Grid */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 15px;
       margin-bottom: 24px;
     }
     .kpi-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 18px 20px;
       box-shadow: var(--shadow);
       position: relative;
       overflow: hidden;
@@ -174,7 +169,7 @@
       align-items: center;
     }
     .kpi-value {
-      font-size: 28px;
+      font-size: 27px;
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.15;
@@ -188,7 +183,7 @@
     .kpi-sub {
       font-size: 12px;
       color: var(--text-dim);
-      margin-top: 8px;
+      margin-top: 7px;
     }
 
     /* Cards & Grids */
@@ -198,7 +193,7 @@
       border-radius: var(--radius);
       padding: 22px;
       box-shadow: var(--shadow);
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
     .card-header {
       display: flex;
@@ -221,22 +216,6 @@
       margin-top: 2px;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1.65fr 1fr;
-      gap: 20px;
-      margin-bottom: 20px;
-    }
-    .grid-2-equal {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      margin-bottom: 20px;
-    }
-    @media (max-width: 960px) {
-      .grid-2, .grid-2-equal { grid-template-columns: 1fr; }
-    }
-
     /* 10K Goals Roadmap */
     .goals-grid {
       display: grid;
@@ -252,8 +231,6 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px 20px;
-      position: relative;
-      overflow: hidden;
     }
     .goal-card.active-goal {
       border-color: rgba(56, 189, 248, 0.55);
@@ -291,7 +268,6 @@
     .goal-bar {
       height: 100%;
       border-radius: 999px;
-      transition: width 0.6s ease;
     }
     .goal-note {
       font-size: 12.5px;
@@ -313,25 +289,14 @@
       padding: 12px 14px;
       border-left: 4px solid var(--z-color, var(--accent-run));
     }
-    .zone-pill h4 {
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 3px;
-    }
-    .zone-pill .z-val {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .zone-pill p {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .zone-pill h4 { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+    .zone-pill .z-val { font-size: 15px; font-weight: 800; color: var(--text); }
+    .zone-pill p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
-    /* Training Plan Table */
+    /* Training Plan */
     .plan-progress-bar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 12px;
       margin-bottom: 16px;
@@ -342,6 +307,7 @@
     }
     .plan-bar-track {
       flex: 1;
+      min-width: 140px;
       height: 9px;
       background: rgba(148, 163, 184, 0.2);
       border-radius: 999px;
@@ -369,17 +335,11 @@
       gap: 8px;
       border-bottom: 1px solid var(--border);
     }
-    .week-title {
-      font-weight: 700;
-      font-size: 14.5px;
-    }
-    .week-meta {
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
+    .week-title { font-weight: 700; font-size: 14.5px; }
+    .week-meta { font-size: 12.5px; color: var(--text-muted); }
     .plan-row {
       display: grid;
-      grid-template-columns: 34px 92px 104px 1.45fr 1fr 162px;
+      grid-template-columns: 34px 92px 104px 1.45fr 1fr 168px;
       gap: 10px;
       align-items: center;
       padding: 11px 16px;
@@ -408,11 +368,8 @@
       font-weight: 700;
       cursor: pointer;
       outline: none;
-      transition: border-color 0.15s;
     }
-    .dist-select:hover, .dist-select:focus {
-      border-color: var(--accent-run);
-    }
+    .dist-select:hover, .dist-select:focus { border-color: var(--accent-run); }
     .week-subtotal {
       background: rgba(56, 189, 248, 0.08);
       border-top: 1px solid var(--border);
@@ -424,19 +381,10 @@
       gap: 10px;
       font-size: 13px;
     }
-    .week-subtotal strong {
-      color: var(--accent-run);
-      font-size: 14px;
-    }
-    .week-subtotal .done-km {
-      color: var(--accent-row);
-      font-weight: 700;
-    }
+    .week-subtotal strong { color: var(--accent-run); font-size: 14px; }
+    .week-subtotal .done-km { color: var(--accent-row); font-weight: 700; }
     @media (max-width: 880px) {
-      .plan-row {
-        grid-template-columns: 28px 1fr;
-        gap: 6px;
-      }
+      .plan-row { grid-template-columns: 28px 1fr; gap: 6px; }
       .plan-row > :nth-child(n+3) { grid-column: 2; }
     }
     .type-pill {
@@ -452,6 +400,82 @@
     .pill-tempo { background: rgba(251, 146, 60, 0.16); color: var(--accent-trail); }
     .pill-lsd { background: rgba(56, 189, 248, 0.16); color: var(--accent-run); }
     .pill-test { background: rgba(250, 204, 21, 0.18); color: var(--accent-gold); }
+
+    /* Progress Comparison Strip */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stage-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .stage-card.latest {
+      border-color: rgba(74, 222, 128, 0.5);
+      background: linear-gradient(155deg, rgba(74, 222, 128, 0.12), var(--bg-subtle) 65%);
+    }
+    .stage-month {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .stage-main {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .stage-metrics {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* Running Charts Grid */
+    .charts-stack {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 980px) {
+      .charts-stack { grid-template-columns: 1fr; }
+    }
+    .chart-panel {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 16px;
+    }
+    .chart-panel-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .chart-panel-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .chart-wrap {
+      position: relative;
+      height: 330px;
+      width: 100%;
+    }
+    .chart-legend-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
 
     /* Segmented Tabs */
     .tabs {
@@ -479,22 +503,8 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.18);
     }
 
-    .chart-wrap {
-      position: relative;
-      height: 310px;
-      width: 100%;
-    }
-    .chart-wrap-sm {
-      position: relative;
-      height: 245px;
-      width: 100%;
-    }
-
-    /* Calendar Heatmap */
-    .heatmap-outer {
-      overflow-x: auto;
-      padding-bottom: 6px;
-    }
+    /* Heatmap */
+    .heatmap-outer { overflow-x: auto; padding-bottom: 6px; }
     .heatmap-months {
       display: grid;
       grid-template-columns: repeat(54, 15px);
@@ -504,10 +514,7 @@
       font-size: 11px;
       color: var(--text-muted);
     }
-    .heatmap-body {
-      display: flex;
-      gap: 6px;
-    }
+    .heatmap-body { display: flex; gap: 6px; }
     .heatmap-days {
       display: grid;
       grid-template-rows: repeat(7, 15px);
@@ -545,17 +552,8 @@
       color: var(--text-muted);
       align-items: center;
     }
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .legend-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 3px;
-      display: inline-block;
-    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
 
     /* Tooltip */
     #tooltip {
@@ -575,60 +573,6 @@
       max-width: 280px;
     }
 
-    /* Sport Breakdown List */
-    .sport-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 14px;
-    }
-    .sport-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--bg-subtle);
-      font-size: 13px;
-    }
-    .sport-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 600;
-    }
-    .sport-right {
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-    }
-    .sport-right small {
-      display: block;
-      color: var(--text-muted);
-      font-size: 11.5px;
-    }
-
-    /* Weekday x Hour Matrix */
-    .matrix-wrap { overflow-x: auto; }
-    .matrix-table {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 5px;
-      font-size: 12px;
-      text-align: center;
-    }
-    .matrix-table th {
-      color: var(--text-muted);
-      font-weight: 600;
-      padding: 4px;
-    }
-    .matrix-cell {
-      height: 36px;
-      border-radius: 8px;
-      font-weight: 700;
-      transition: transform 0.15s;
-    }
-    .matrix-cell:hover { transform: scale(1.06); }
-
     /* Personal Bests */
     .pb-grid {
       display: grid;
@@ -641,22 +585,9 @@
       border-radius: 12px;
       padding: 15px 16px;
     }
-    .pb-tag {
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 4px;
-    }
-    .pb-val {
-      font-size: 22px;
-      font-weight: 800;
-      margin-bottom: 3px;
-    }
-    .pb-meta {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
+    .pb-tag { font-size: 11.5px; font-weight: 700; letter-spacing: 0.03em; margin-bottom: 4px; }
+    .pb-val { font-size: 22px; font-weight: 800; margin-bottom: 3px; }
+    .pb-meta { font-size: 12px; color: var(--text-muted); }
 
     /* Table */
     .table-controls {
@@ -717,10 +648,11 @@
       font-size: 11.5px;
       font-weight: 700;
     }
-    .badge-Running { background: rgba(56, 189, 248, 0.16); color: var(--accent-run); }
-    .badge-Rowing { background: rgba(45, 212, 191, 0.16); color: var(--accent-row); }
-    .badge-Trail { background: rgba(251, 146, 60, 0.16); color: var(--accent-trail); }
-    .badge-Hiking { background: rgba(167, 139, 250, 0.16); color: var(--accent-hike); }
+    .badge-interval { background: rgba(244, 63, 94, 0.16); color: var(--accent-hr); }
+    .badge-tempo { background: rgba(251, 146, 60, 0.16); color: var(--accent-trail); }
+    .badge-steady { background: rgba(56, 189, 248, 0.16); color: var(--accent-run); }
+    .badge-easy { background: rgba(74, 222, 128, 0.16); color: var(--accent-green); }
+    .badge-other { background: rgba(167, 139, 250, 0.16); color: var(--accent-hike); }
     .note-pill {
       font-size: 11px;
       color: var(--text-dim);
@@ -743,57 +675,26 @@
     <!-- Header -->
     <header class="hero">
       <div>
-        <div class="hero-badge">📊 2026–2027 FITNESS ANALYTICS & 10K ROADMAP</div>
-        <h1>運動全記錄 · 10K 目標與 1 月課表</h1>
-        <p class="hero-sub">數據更新至 1/1/2027 · 累計 65 次訓練、50 個活躍日 · 涵蓋划船、路跑、越野跑與行山</p>
+        <div class="hero-badge">🏃 10K RUNNING TRAINING HUB · ROAD TO SUB 40</div>
+        <h1>跑步訓練與進度中心</h1>
+        <p class="hero-sub">專注路跑訓練、配速與有氧效率追蹤 · 數據更新至 1/1/2027 · 累計 37 次路跑 / 112.1 km</p>
       </div>
       <div class="hero-actions">
         <a class="btn" href="#goals">🎯 10K 目標</a>
         <a class="btn" href="#jan-plan">📅 1 月課表</a>
-        <button class="btn" id="themeToggle" onclick="toggleTheme()">☀️ 切換淺色模式</button>
+        <a class="btn" href="#progress">🚀 進步追蹤</a>
+        <a class="btn" href="#log">📋 跑步明細</a>
+        <button class="btn" id="themeToggle" onclick="toggleTheme()">☀️ 淺色模式</button>
       </div>
     </header>
 
     <!-- Latest Session Highlight Banner -->
     <div class="update-banner">
-      <div>
-        🆕 <strong>1/1/2027 元旦 Tempo 課表已匯入（共 6.33 km）</strong>：熱身 1.27 km (6:05/km) → <strong>主課表 4.05 km @ 5:02/km（平均心率僅 149 bpm、步頻 179 spm！）</strong> → 緩和 1.01 km (7:38/km)。你的有氧效率大幅躍升，距離 <strong>SUB 50</strong> 只差臨門一腳！
-      </div>
+      🆕 <strong>1/1/2027 元旦 Tempo 課表（共 6.33 km）</strong>：熱身 1.27 km (6:05/km) → <strong>主課表 4.05 km @ 5:02/km（平均心率僅 149 bpm、步頻 179 spm、有氧效率創全年新高！）</strong> → 緩和 1.01 km (7:38/km)。距離 <strong>SUB 50</strong> 只差臨門一腳！
     </div>
 
-    <!-- KPI Cards -->
-    <section class="kpi-grid">
-      <div class="kpi-card" style="--kpi-color: var(--accent-run)">
-        <div class="kpi-label">總訓練次數 <span>🏃</span></div>
-        <div class="kpi-value">65<span class="kpi-unit">次</span></div>
-        <div class="kpi-sub">50 個活躍日（2026年 62 次 ＋ 2027年 3 次）</div>
-      </div>
-      <div class="kpi-card" style="--kpi-color: var(--accent-row)">
-        <div class="kpi-label">總累計距離 <span>📍</span></div>
-        <div class="kpi-value">336.6<span class="kpi-unit">km</span></div>
-        <div class="kpi-sub">划船 166.3 km · 路跑 112.1 km · 越野/行山 58.2 km</div>
-      </div>
-      <div class="kpi-card" style="--kpi-color: var(--accent-trail)">
-        <div class="kpi-label">總運動時長 <span>⏱️</span></div>
-        <div class="kpi-value">56.3<span class="kpi-unit">小時</span></div>
-        <div class="kpi-sub">合計 3,379 分鐘 · 平均每次 52.0 分鐘</div>
-      </div>
-      <div class="kpi-card" style="--kpi-color: var(--accent-hr)">
-        <div class="kpi-label">總熱量消耗 <span>🔥</span></div>
-        <div class="kpi-value">26,180<span class="kpi-unit">kcal</span></div>
-        <div class="kpi-sub">63 筆有效紀錄 · 約等於 3.40 kg 體脂</div>
-      </div>
-      <div class="kpi-card" style="--kpi-color: var(--accent-hike)">
-        <div class="kpi-label">累計總爬升 <span>⛰️</span></div>
-        <div class="kpi-value">3,692<span class="kpi-unit">m</span></div>
-        <div class="kpi-sub">超過 3.8 座大帽山高度 · 越野跑佔 48%</div>
-      </div>
-      <div class="kpi-card" style="--kpi-color: var(--accent-gold)">
-        <div class="kpi-label">步數 & 划槳數 <span>⚡</span></div>
-        <div class="kpi-value">17.4<span class="kpi-unit">萬步</span></div>
-        <div class="kpi-sub">173,672 步 ＋ 14,292 槳（11 次紀錄）</div>
-      </div>
-    </section>
+    <!-- Running KPI Cards -->
+    <section class="kpi-grid" id="runningKpis"></section>
 
     <!-- 10K Goals Roadmap -->
     <section class="card" id="goals">
@@ -805,7 +706,6 @@
       </div>
 
       <div class="goals-grid">
-        <!-- Short-term -->
         <div class="goal-card active-goal">
           <div class="goal-stage" style="background:rgba(56,189,248,0.2);color:var(--accent-run);">🔥 短期目標 · 2027 年上半年</div>
           <div class="goal-title" style="color:var(--accent-run);">SUB 50</div>
@@ -815,11 +715,10 @@
           </div>
           <div class="goal-note">
             <strong>目前進度：極接近達標（~84%）</strong><br/>
-            1/1 已能用 149 bpm（偏低心率）穩跑 4.05 km @ 5:02/km。只要將 5:00/km 續航力從 4 km 延伸至 8–10 km，並把週跑量穩定在 28–35 km，預計 2027 年 3–4 月即可破 50！
+            1/1 已能用 149 bpm 穩跑 4.05 km @ 5:02/km。只要將 5:00/km 續航力延伸至 8–10 km，並維持每週 28–35 km，預計 2027 年 3–4 月即可破 50！
           </div>
         </div>
 
-        <!-- Mid-term -->
         <div class="goal-card">
           <div class="goal-stage" style="background:rgba(251,146,60,0.18);color:var(--accent-trail);">🚀 中期目標 · 2028 年上半年</div>
           <div class="goal-title" style="color:var(--accent-trail);">SUB 45</div>
@@ -829,11 +728,10 @@
           </div>
           <div class="goal-note">
             <strong>關鍵門檻：每公里再快 30 秒</strong><br/>
-            需要將週跑量提升至 40–50 km，並透過持續的 1000m 間歇（4:15–4:20/km）與 6–8 km 閾值跑（4:35/km）把乳酸閾值往上推升。
+            需將週跑量提升至 40–50 km，透過 1000m 間歇（4:15–4:20/km）與 6–8 km 閾值跑（4:35/km）持續拉升乳酸閾值。
           </div>
         </div>
 
-        <!-- Long-term -->
         <div class="goal-card">
           <div class="goal-stage" style="background:rgba(250,204,21,0.18);color:var(--accent-gold);">👑 長期目標 · 40 歲前</div>
           <div class="goal-title" style="color:var(--accent-gold);">SUB 40</div>
@@ -843,17 +741,16 @@
           </div>
           <div class="goal-note">
             <strong>精英市民跑者殿堂</strong><br/>
-            你在 11–12 月已展現 4:04–4:08/km 的短程速度天賦（步頻 182 spm）！未來需搭配系統化週期訓練（55–65 km/週）、肌力訓練與夏季不中斷的有氧堆疊。
+            你在 11–12 月已展現 4:04–4:08/km 的短程速度天賦（步頻 182 spm）！未來搭配 55–65 km/週 系統化週期與肌力訓練即可衝刺。
           </div>
         </div>
       </div>
 
-      <!-- Calibrated Pace Zones -->
       <div class="zones-grid">
         <div class="zone-pill" style="--z-color: var(--accent-green)">
           <h4>🟢 Easy / LSD（Zone 2 有氧打底）</h4>
           <div class="z-val">6:30 – 7:20 /km · 130–145 bpm</div>
-          <p>能順暢講完整句子的配速；千萬別跑太快，專心累積有氧引擎。</p>
+          <p>能順暢講完整句子的配速；千萬別跑太快，專心建立有氧引擎。</p>
         </div>
         <div class="zone-pill" style="--z-color: var(--accent-trail)">
           <h4>🟠 Tempo（節奏跑 / 乳酸閾值）</h4>
@@ -863,12 +760,12 @@
         <div class="zone-pill" style="--z-color: var(--accent-hr)">
           <h4>🔴 Interval（間歇跑 / VO2max）</h4>
           <div class="z-val">4:10 – 4:30 /km · 172–186 bpm</div>
-          <p>400m 可跑 4:05–4:15/km；800m–1000m 控制在 4:20–4:30/km，組間慢跑或步行恢復。</p>
+          <p>400m 可跑 4:05–4:15/km；800m–1000m 控制在 4:20–4:30/km。</p>
         </div>
         <div class="zone-pill" style="--z-color: var(--accent-run)">
           <h4>🔵 熱身 & 緩和（每次強度課必做）</h4>
           <div class="z-val">1–1.5 km @ 6:15–7:30 /km</div>
-          <p>延續你 1/1 非常優秀的「熱身＋主課表＋緩和」三段式結構，預防受傷。</p>
+          <p>延續 1/1 優秀的「熱身＋主課表＋緩和」三段式結構，預防受傷。</p>
         </div>
       </div>
     </section>
@@ -878,21 +775,21 @@
       <div class="card-header">
         <div>
           <div class="card-title">📅 2027 年 1 月份專屬訓練課表（SUB 50 啟動計畫）</div>
-          <div class="card-desc">延續本週「週二 Easy · 週三 Interval · 週五 Tempo · 週日 LSD」四練節奏（週一/四/六休息），採「3 週漸進加量 ＋ 第 5 週減量驗收 5K」週期</div>
+          <div class="card-desc">「週二 Easy · 週三 Interval · 週五 Tempo · 週日 LSD」四練節奏｜可自由調整每課距離，每週跑量小計即時連動</div>
         </div>
         <div class="tabs" id="planWeekTabs">
           <button class="tab-btn active" onclick="filterPlan('ALL', this)">全月檢視</button>
-          <button class="tab-btn" onclick="filterPlan('W1', this)">W1 收官</button>
-          <button class="tab-btn" onclick="filterPlan('W2', this)">W2 基礎</button>
-          <button class="tab-btn" onclick="filterPlan('W3', this)">W3 進階</button>
-          <button class="tab-btn" onclick="filterPlan('W4', this)">W4 強化</button>
-          <button class="tab-btn" onclick="filterPlan('W5', this)">W5 減量測驗</button>
+          <button class="tab-btn" onclick="filterPlan('W1', this)">W1 (28/12–3/1)</button>
+          <button class="tab-btn" onclick="filterPlan('W2', this)">W2 (4/1–10/1)</button>
+          <button class="tab-btn" onclick="filterPlan('W3', this)">W3 (11/1–17/1)</button>
+          <button class="tab-btn" onclick="filterPlan('W4', this)">W4 (18/1–24/1)</button>
+          <button class="tab-btn" onclick="filterPlan('W5', this)">W5 (25/1–31/1)</button>
         </div>
       </div>
 
-      <div class="plan-progress-bar" style="flex-wrap:wrap;">
+      <div class="plan-progress-bar">
         <strong id="planProgressText">已完成 3 / 20 課（15%）</strong>
-        <div class="plan-bar-track" style="min-width:140px;"><div class="plan-bar-fill" id="planBarFill" style="width:15%"></div></div>
+        <div class="plan-bar-track"><div class="plan-bar-fill" id="planBarFill" style="width:15%"></div></div>
         <span id="planTotalKmText" style="font-weight:700;color:var(--accent-run);">計畫總跑量：142.8 km ｜ 已完成：16.8 km</span>
         <button class="btn" style="padding:5px 10px;font-size:12px;" onclick="resetPlanDistances()">↺ 重設預設距離</button>
       </div>
@@ -900,12 +797,102 @@
       <div id="janPlanContainer"></div>
     </section>
 
-    <!-- Annual Heatmap -->
+    <!-- Upgraded Running Progress Center -->
+    <section class="card" id="progress">
+      <div class="card-header">
+        <div>
+          <div class="card-title">🚀 跑步進步追蹤中心（配速 × 距離 × 有氧效率）</div>
+          <div class="card-desc">預設自動過濾 &lt; 2 km 短程熱身/緩和，讓真正的課表進步趨勢一目了然</div>
+        </div>
+        <div class="tabs" id="runFilterTabs">
+          <button class="tab-btn active" onclick="setRunFilter('main', this)">🎯 主課表 (≥ 2 km)</button>
+          <button class="tab-btn" onclick="setRunFilter('fast', this)">⚡ 速度／節奏 (&lt; 5:45)</button>
+          <button class="tab-btn" onclick="setRunFilter('easy', this)">🟢 有氧／輕鬆 (≥ 5:45)</button>
+          <button class="tab-btn" onclick="setRunFilter('all', this)">📋 全部 37 次</button>
+        </div>
+      </div>
+
+      <!-- Monthly Stage Comparison Cards -->
+      <div class="stage-grid" id="stageComparison"></div>
+
+      <!-- Dual Clean Charts -->
+      <div class="charts-stack">
+        <div class="chart-panel">
+          <div class="chart-panel-title">📈 主課表配速演進 & 距離柱狀圖（附 SUB 50 / SUB 45 目標線）</div>
+          <div class="chart-panel-sub">折線越往上代表配速越快；半透明藍柱代表單次距離（km）</div>
+          <div class="chart-wrap">
+            <canvas id="paceChart"></canvas>
+          </div>
+          <div class="chart-legend-strip">
+            <span class="legend-item"><span class="legend-dot" style="background:#f43f5e"></span>間歇 &lt; 4:45/km</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#fb923c"></span>節奏 4:45–5:35/km</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#38bdf8"></span>穩態 5:35–6:30/km</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#4ade80"></span>輕鬆 &gt; 6:30/km</span>
+          </div>
+        </div>
+
+        <div class="chart-panel">
+          <div class="chart-panel-title">💓 有氧效率指數 & 心率追蹤（越高越強！）</div>
+          <div class="chart-panel-sub">效率指數 = 速度(m/min) ÷ 平均心率｜代表「每跳一下心臟能前進多遠」</div>
+          <div class="chart-wrap">
+            <canvas id="efficiencyChart"></canvas>
+          </div>
+          <div class="chart-legend-strip">
+            <span class="legend-item"><span class="legend-dot" style="background:#2dd4bf"></span>有氧效率指數（越高越好）</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#f43f5e"></span>平均心率 (bpm)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Running Personal Bests -->
     <section class="card">
       <div class="card-header">
         <div>
-          <div class="card-title">🗓️ 2026–2027 運動足跡熱力圖</div>
-          <div class="card-desc">滑鼠移至任意色塊即可檢視當日運動詳情；最右側已更新 2027/01/01 元旦 Tempo 紀錄</div>
+          <div class="card-title">🏆 路跑個人最佳與突破紀錄</div>
+          <div class="card-desc">持續刷新中（已納入 1/1/2027 高效 Tempo 紀錄）</div>
+        </div>
+      </div>
+      <div class="pb-grid">
+        <div class="pb-card">
+          <div class="pb-tag" style="color:var(--accent-hr)">⚡ 最快速度間歇（≥ 2 km）</div>
+          <div class="pb-val">4:04 <span style="font-size:14px;font-weight:600">/km</span></div>
+          <div class="pb-meta">18/11/2026 · 2.04 km · 步頻 182 spm（23/12 另跑 4.01 km @ 4:08/km）</div>
+        </div>
+        <div class="pb-card">
+          <div class="pb-tag" style="color:var(--accent-green)">💎 最佳有氧效率 Tempo</div>
+          <div class="pb-val">5:02 <span style="font-size:14px;font-weight:600">/km @ 149 bpm</span></div>
+          <div class="pb-meta">1/1/2027 · 4.05 km · 效率指數 1.33 · 步頻 179 spm · 步幅 1.11 m</div>
+        </div>
+        <div class="pb-card">
+          <div class="pb-tag" style="color:var(--accent-run)">🛣️ 最長單次路跑</div>
+          <div class="pb-val">9.82 <span style="font-size:14px;font-weight:600">km</span></div>
+          <div class="pb-meta">27/12/2026 · 53:29 · 配速 5:27/km · 平均心率 158 bpm</div>
+        </div>
+        <div class="pb-card">
+          <div class="pb-tag" style="color:var(--accent-trail)">⛰️ 單次最高路跑爬升</div>
+          <div class="pb-val">283 <span style="font-size:14px;font-weight:600">m</span></div>
+          <div class="pb-meta">9/11/2026 · 6.02 km 爬坡跑 · 41:10 · 150 bpm</div>
+        </div>
+        <div class="pb-card">
+          <div class="pb-tag" style="color:var(--accent-row)">👟 最高平均步頻</div>
+          <div class="pb-val">182 <span style="font-size:14px;font-weight:600">spm</span></div>
+          <div class="pb-meta">18/11/2026（1/1 Tempo 亦達 179 spm，跑步經濟性優秀）</div>
+        </div>
+        <div class="pb-card">
+          <div class="pb-tag" style="color:var(--accent-hr)">❤️ 實測最高心率</div>
+          <div class="pb-val">197 <span style="font-size:14px;font-weight:600">bpm</span></div>
+          <div class="pb-meta">10/10/2026 10:27 · 2.60 km（高溫 29–31°C，作為心率區間上限參考）</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Running Calendar Heatmap -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">🗓️ 路跑足跡熱力圖（2026/04 – 2027/01）</div>
+          <div class="card-desc">只顯示路跑紀錄，顏色深淺代表當日總跑量，滑鼠移上可檢視詳情</div>
         </div>
       </div>
       <div class="heatmap-outer">
@@ -919,144 +906,30 @@
       </div>
       <div class="hm-legend">
         <span class="legend-item"><span class="legend-dot" style="background: var(--bg-subtle)"></span>休息日</span>
-        <span class="legend-item"><span class="legend-dot" style="background: var(--accent-row)"></span>划船 Rowing</span>
-        <span class="legend-item"><span class="legend-dot" style="background: var(--accent-run)"></span>路跑 Running</span>
-        <span class="legend-item"><span class="legend-dot" style="background: var(--accent-trail)"></span>越野跑 Trail</span>
-        <span class="legend-item"><span class="legend-dot" style="background: var(--accent-hike)"></span>行山 Hiking</span>
-        <span class="legend-item"><span class="legend-dot" style="background: #f43f5e"></span>同日多項/分段課表</span>
+        <span class="legend-item"><span class="legend-dot" style="background: rgba(56,189,248,0.35)"></span>&lt; 4 km</span>
+        <span class="legend-item"><span class="legend-dot" style="background: rgba(56,189,248,0.68)"></span>4 – 7 km</span>
+        <span class="legend-item"><span class="legend-dot" style="background: #38bdf8"></span>7 – 10 km</span>
+        <span class="legend-item"><span class="legend-dot" style="background: #2dd4bf"></span>≥ 10 km</span>
       </div>
     </section>
 
-    <!-- Monthly Trend + Activity Mix -->
-    <section class="grid-2">
-      <div class="card" style="margin-bottom:0">
-        <div class="card-header">
-          <div>
-            <div class="card-title">📈 月度運動趨勢（2026/03 – 2027/01）</div>
-            <div class="card-desc">2026/5 月為全年體能高峰（89.1 km）；2027/1 月元旦首日即開跑 6.33 km</div>
-          </div>
-          <div class="tabs" id="monthlyTabs">
-            <button class="tab-btn active" onclick="updateMonthlyChart('dist', this)">距離 (km)</button>
-            <button class="tab-btn" onclick="updateMonthlyChart('dur', this)">時長 (hr)</button>
-            <button class="tab-btn" onclick="updateMonthlyChart('cal', this)">熱量 (kcal)</button>
-            <button class="tab-btn" onclick="updateMonthlyChart('count', this)">次數</button>
-          </div>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="monthlyChart"></canvas>
-        </div>
-      </div>
-
-      <div class="card" style="margin-bottom:0">
-        <div class="card-header">
-          <div>
-            <div class="card-title">🍩 運動項目佔比</div>
-            <div class="card-desc">划船貢獻 49.4% 距離，路跑佔 56.9% 總次數</div>
-          </div>
-          <div class="tabs" id="mixTabs">
-            <button class="tab-btn active" onclick="updateMixChart('dist', this)">距離</button>
-            <button class="tab-btn" onclick="updateMixChart('dur', this)">時長</button>
-            <button class="tab-btn" onclick="updateMixChart('cal', this)">熱量</button>
-            <button class="tab-btn" onclick="updateMixChart('count', this)">次數</button>
-          </div>
-        </div>
-        <div class="chart-wrap-sm">
-          <canvas id="mixChart"></canvas>
-        </div>
-        <div class="sport-list" id="sportBreakdown"></div>
-      </div>
-    </section>
-
-    <!-- Running Progression + Time-of-Day Matrix -->
-    <section class="grid-2-equal">
-      <div class="card" style="margin-bottom:0">
-        <div class="card-header">
-          <div>
-            <div class="card-title">🏃 路跑配速與心率演進（共 37 次）</div>
-            <div class="card-desc">注意最右側 01/01：5:02/km 配速下心率僅 149 bpm，有氧效率創下新高！</div>
-          </div>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="runningChart"></canvas>
-        </div>
-      </div>
-
-      <div class="card" style="margin-bottom:0">
-        <div class="card-header">
-          <div>
-            <div class="card-title">⏰ 訓練習慣：星期 × 時段分佈</div>
-            <div class="card-desc">平日晚間（17–23 點）為主力訓練時段，週末早晨專攻長距離 LSD 與越野</div>
-          </div>
-        </div>
-        <div class="matrix-wrap" id="timeMatrix"></div>
-        <div style="margin-top:16px; font-size:12.5px; color:var(--text-muted); line-height:1.7;">
-          • <strong>本週建立的黃金結構</strong>：週二 Easy → 週三 Interval → 週五 Tempo → 週日 LSD。<br/>
-          • <strong>恢復間隔完美</strong>：每次高強度（Interval / Tempo / LSD）隔日皆安排休息日，能最大化吸收訓練刺激並降低傷病風險。
-        </div>
-      </div>
-    </section>
-
-    <!-- Personal Bests -->
-    <section class="card">
+    <!-- Interactive Running Log Table -->
+    <section class="card" id="log">
       <div class="card-header">
         <div>
-          <div class="card-title">🏆 個人最佳與高光時刻</div>
-          <div class="card-desc">持續刷新中（已納入 2027/01/01 高效 Tempo 紀錄）</div>
-        </div>
-      </div>
-      <div class="pb-grid">
-        <div class="pb-card">
-          <div class="pb-tag" style="color:var(--accent-run)">⚡ 最快路跑配速（≥2 km）</div>
-          <div class="pb-val">4:04 <span style="font-size:14px;font-weight:600">/km</span></div>
-          <div class="pb-meta">18/11/2026 · 2.04 km · 步頻 182 spm（23/12 4.01 km @ 4:08/km）</div>
-        </div>
-        <div class="pb-card">
-          <div class="pb-tag" style="color:var(--accent-green)">💎 最佳有氧效率 Tempo</div>
-          <div class="pb-val">5:02 <span style="font-size:14px;font-weight:600">/km @ 149 bpm</span></div>
-          <div class="pb-meta">1/1/2027 · 4.05 km · 步頻 179 spm · 步幅 1.11 m</div>
-        </div>
-        <div class="pb-card">
-          <div class="pb-tag" style="color:var(--accent-run)">🛣️ 最長單次路跑</div>
-          <div class="pb-val">9.82 <span style="font-size:14px;font-weight:600">km</span></div>
-          <div class="pb-meta">27/12/2026 · 53:29 · 配速 5:27/km · 平均心率 158 bpm</div>
-        </div>
-        <div class="pb-card">
-          <div class="pb-tag" style="color:var(--accent-row)">🚣 最長單次划船</div>
-          <div class="pb-val">10.20 <span style="font-size:14px;font-weight:600">km</span></div>
-          <div class="pb-meta">13/4/2026 · 1:32:00 · 配速 4:31/500m</div>
-        </div>
-        <div class="pb-card">
-          <div class="pb-tag" style="color:var(--accent-trail)">⛰️ 單次最高爬升 & 燃脂</div>
-          <div class="pb-val">693 <span style="font-size:14px;font-weight:600">m</span> / 1,465 <span style="font-size:14px;font-weight:600">kcal</span></div>
-          <div class="pb-meta">3/5/2026 越野跑 · 9.41 km · 2:22:01 · 平均心率 163 bpm</div>
-        </div>
-        <div class="pb-card">
-          <div class="pb-tag" style="color:var(--accent-hr)">❤️ 實測最高心率</div>
-          <div class="pb-val">197 <span style="font-size:14px;font-weight:600">bpm</span></div>
-          <div class="pb-meta">10/10/2026 10:27 路跑 · 2.60 km（高溫 29–31°C）</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive Activity Log Table -->
-    <section class="card">
-      <div class="card-header">
-        <div>
-          <div class="card-title">📋 完整運動明細（共 65 筆）</div>
-          <div class="card-desc">支援依運動類型、月份篩選與點擊表頭排序</div>
+          <div class="card-title">📋 路跑訓練明細（預設顯示 37 筆路跑）</div>
+          <div class="card-desc">依配速自動標記課表類型（間歇 / 節奏 / 穩態 / 輕鬆），亦支援切換查看歷史跨項運動</div>
         </div>
       </div>
       <div class="table-controls">
-        <select class="select" id="filterType" onchange="renderTable()">
-          <option value="ALL">全部運動類型</option>
-          <option value="Running">Running（路跑 · 37）</option>
-          <option value="Rowing">Rowing（划船 · 23）</option>
-          <option value="Trail Running">Trail Running（越野跑 · 3）</option>
-          <option value="Hiking">Hiking（行山 · 2）</option>
+        <select class="select" id="filterScope" onchange="renderTable()">
+          <option value="RUN_MAIN">🎯 僅路跑主課表（≥ 2 km）</option>
+          <option value="RUN_ALL" selected>🏃 全部路跑（37 筆）</option>
+          <option value="ALL_SPORTS">📦 全部歷史運動（含划船/越野/行山 · 65 筆）</option>
         </select>
         <select class="select" id="filterMonth" onchange="renderTable()">
           <option value="ALL">全部月份</option>
-          <option value="2027-01">2027 年 1 月（新）</option>
+          <option value="2027-01">2027 年 1 月（最新）</option>
           <option value="2026-12">2026 年 12 月</option>
           <option value="2026-11">2026 年 11 月</option>
           <option value="2026-10">2026 年 10 月</option>
@@ -1065,7 +938,7 @@
           <option value="2026-04">2026 年 4 月</option>
           <option value="2026-03">2026 年 3 月</option>
         </select>
-        <input class="input" type="text" id="searchBox" placeholder="搜尋日期或備註..." oninput="renderTable()" />
+        <input class="input" type="text" id="searchBox" placeholder="搜尋日期 (如 1/1、27/12) 或備註..." oninput="renderTable()" />
         <span id="tableCount" style="font-size:12.5px; color:var(--text-muted); margin-left:auto;"></span>
       </div>
       <div class="table-scroll">
@@ -1073,13 +946,13 @@
           <thead>
             <tr>
               <th onclick="sortTable('date')">日期時間 ↕</th>
-              <th onclick="sortTable('type')">類型 ↕</th>
+              <th>課表強度</th>
               <th onclick="sortTable('dist_km')">距離 (km) ↕</th>
               <th onclick="sortTable('duration_sec')">時長 ↕</th>
               <th onclick="sortTable('pace_sec')">配速 ↕</th>
-              <th onclick="sortTable('calories')">熱量 (kcal) ↕</th>
               <th onclick="sortTable('avg_hr')">平均/最高心率 ↕</th>
-              <th onclick="sortTable('ascent_m')">爬升 (m) ↕</th>
+              <th onclick="sortTable('cadence')">步頻 ↕</th>
+              <th onclick="sortTable('eff')">效率指數 ↕</th>
               <th>備註</th>
             </tr>
           </thead>
@@ -1089,7 +962,7 @@
     </section>
 
     <footer>
-      Updated on 2027-01-01 · Personal Running & Sports Dashboard · 祝 2027 上半年順利 SUB 50！
+      Updated on 1/1/2027 · Personal 10K Running Training Hub · 祝 2027 上半年順利 SUB 50！
     </footer>
   </div>
 
@@ -2590,22 +2463,100 @@
     "max_temp": 17,
     "note": "緩和跑 Cool-down"
   }
-];
+].map(r => {
+      // Aerobic efficiency index = speed (m/min) / avg_hr
+      let eff = null;
+      if (r.type === "Running" && r.pace_sec && r.avg_hr) {
+        const speedMPerMin = 1000 / (r.pace_sec / 60);
+        eff = +(speedMPerMin / r.avg_hr).toFixed(2);
+      }
+      return { ...r, eff };
+    });
 
-    const SPORT_COLORS = {
-      "Running": "#38bdf8",
-      "Rowing": "#2dd4bf",
-      "Trail Running": "#fb923c",
-      "Hiking": "#a78bfa"
-    };
-    const SPORT_LABELS = {
-      "Running": "路跑 Running",
-      "Rowing": "划船 Rowing",
-      "Trail Running": "越野跑 Trail",
-      "Hiking": "行山 Hiking"
-    };
+    const RUN_DATA = RAW_DATA.filter(r => r.type === "Running");
 
-    // --- Distance Preset Options by Workout Category ---
+    function fmtDM(isoDateTime, includeYear = false, includeTime = false) {
+      const [ymd, hm] = isoDateTime.split(" ");
+      const [y, m, d] = ymd.split("-").map(Number);
+      let out = includeYear ? `${d}/${m}/${y}` : `${d}/${m}`;
+      if (includeTime && hm) out += ` ${hm}`;
+      return out;
+    }
+
+    function fmtDuration(sec) {
+      const s = Math.round(sec);
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const rem = s % 60;
+      if (h > 0) return `${h}:${String(m).padStart(2,'0')}:${String(rem).padStart(2,'0')}`;
+      return `${m}:${String(rem).padStart(2,'0')}`;
+    }
+
+    function fmtPace(sec, type = "Running") {
+      if (!sec) return "--";
+      const m = Math.floor(sec / 60);
+      const s = Math.round(sec % 60);
+      const unit = type === "Rowing" ? "/500m" : "/km";
+      return `${m}:${String(s).padStart(2,'0')}${unit}`;
+    }
+
+    function classifyRun(r) {
+      if (r.type !== "Running") return { label: r.type, cls: "badge-other", color: "#a78bfa" };
+      if (!r.pace_sec) return { label: "路跑", cls: "badge-steady", color: "#38bdf8" };
+      if (r.pace_sec < 285) return { label: "間歇速度", cls: "badge-interval", color: "#f43f5e" };
+      if (r.pace_sec <= 335) return { label: "節奏 Tempo", cls: "badge-tempo", color: "#fb923c" };
+      if (r.pace_sec <= 390) return { label: "穩態有氧", cls: "badge-steady", color: "#38bdf8" };
+      return { label: "輕鬆 Easy", cls: "badge-easy", color: "#4ade80" };
+    }
+
+    // --- 0. Running KPIs ---
+    function buildRunningKpis() {
+      const days = new Set(RUN_DATA.map(r => r.date.slice(0, 10))).size;
+      const totalDist = RUN_DATA.reduce((a, b) => a + b.dist_km, 0);
+      const totalHr = RUN_DATA.reduce((a, b) => a + b.duration_sec, 0) / 3600;
+      const mainRuns = RUN_DATA.filter(r => r.dist_km >= 2.0);
+      const hrs = RUN_DATA.filter(r => r.avg_hr).map(r => r.avg_hr);
+      const avgHr = hrs.reduce((a, b) => a + b, 0) / hrs.length;
+      const cads = RUN_DATA.filter(r => r.cadence).map(r => r.cadence);
+      const avgCad = cads.reduce((a, b) => a + b, 0) / cads.length;
+      const longest = RUN_DATA.reduce((a, b) => b.dist_km > a.dist_km ? b : a, RUN_DATA[0]);
+      const fastestMain = mainRuns.filter(r => r.pace_sec).reduce((a, b) => b.pace_sec < a.pace_sec ? b : a);
+
+      document.getElementById("runningKpis").innerHTML = `
+        <div class="kpi-card" style="--kpi-color: var(--accent-run)">
+          <div class="kpi-label">累計路跑距離 <span>📍</span></div>
+          <div class="kpi-value">${totalDist.toFixed(1)}<span class="kpi-unit">km</span></div>
+          <div class="kpi-sub">${RUN_DATA.length} 次路跑 · ${days} 個跑步日（主課表 ${mainRuns.length} 次）</div>
+        </div>
+        <div class="kpi-card" style="--kpi-color: var(--accent-row)">
+          <div class="kpi-label">累計路跑時長 <span>⏱️</span></div>
+          <div class="kpi-value">${totalHr.toFixed(1)}<span class="kpi-unit">小時</span></div>
+          <div class="kpi-sub">合計 ${Math.round(totalHr * 60)} 分鐘 · 累計爬升 ${RUN_DATA.reduce((a,b)=>a+(b.ascent_m||0),0).toLocaleString()} m</div>
+        </div>
+        <div class="kpi-card" style="--kpi-color: var(--accent-hr)">
+          <div class="kpi-label">平均心率 / 步頻 <span>💓</span></div>
+          <div class="kpi-value">${Math.round(avgHr)}<span class="kpi-unit">bpm</span></div>
+          <div class="kpi-sub">平均步頻 ${Math.round(avgCad)} spm · 1/1 Tempo 達 179 spm</div>
+        </div>
+        <div class="kpi-card" style="--kpi-color: var(--accent-trail)">
+          <div class="kpi-label">最長單次路跑 <span>🛣️</span></div>
+          <div class="kpi-value">${longest.dist_km.toFixed(2)}<span class="kpi-unit">km</span></div>
+          <div class="kpi-sub">${fmtDM(longest.date, true)} · 配速 ${fmtPace(longest.pace_sec)} · HR ${longest.avg_hr}</div>
+        </div>
+        <div class="kpi-card" style="--kpi-color: var(--accent-green)">
+          <div class="kpi-label">最快主課配速 <span>⚡</span></div>
+          <div class="kpi-value">${fmtPace(fastestMain.pace_sec).replace('/km','')}<span class="kpi-unit">/km</span></div>
+          <div class="kpi-sub">${fmtDM(fastestMain.date, true)} · ${fastestMain.dist_km.toFixed(2)} km（23/12 4k @ 4:08）</div>
+        </div>
+        <div class="kpi-card" style="--kpi-color: var(--accent-gold)">
+          <div class="kpi-label">最新有氧效率 <span>🚀</span></div>
+          <div class="kpi-value">1.33<span class="kpi-unit">m/拍</span></div>
+          <div class="kpi-sub">1/1 Tempo 5:02/km @ 149 bpm（心肺效率新高）</div>
+        </div>
+      `;
+    }
+
+    // --- 1. January 2027 Training Plan ---
     const DIST_OPTIONS = {
       easy: [
         { label: "3.0 km", km: 3.0 },
@@ -2655,17 +2606,16 @@
       ]
     };
 
-    // --- January 2027 Training Plan Data (D/M format, Week 1: 28/12 – 3/1) ---
     const JAN_PLAN = [
       {
         week: "W1",
         title: "Week 1（28/12 – 3/1）本週收官 · 建立四練節奏",
         focus: "本週已順利完成 Easy、Interval、Tempo 三課，星期日 3/1 以 Zone 2 完成 10K LSD 收官",
         items: [
-          { id: "w1-1229", date: "29/12 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 2, workout: "輕鬆跑（純 Zone 2 有氧打底）", target: "實測 7:09–7:56/km · HR 124–132 bpm（已完成！）", defaultDone: true },
-          { id: "w1-1230", date: "30/12 (三)", type: "Interval", pill: "pill-interval", optKey: "interval", defaultIdx: 1, workout: "熱身 0.98k ＋ 間歇主課表 5.06k（移動時間 22:34）", target: "實測最高速 29.4 km/h（已完成！）", defaultDone: true },
-          { id: "w1-0101", date: "1/1 (五)", type: "Tempo", pill: "pill-tempo", optKey: "tempo", defaultIdx: 2, workout: "熱身 1.27k ＋ Tempo 主課表 ＋ 緩和 1.01k", target: "實測 5:02/km · HR 149 bpm（已完成！）", defaultDone: true },
-          { id: "w1-0103", date: "3/1 (日)", type: "LSD", pill: "pill-lsd", optKey: "lsd", defaultIdx: 1, workout: "Zone 2 有氧長距離（平路為主，專注穩心率）", target: "6:45–7:20/km · HR 132–145 bpm", defaultDone: false }
+          { id: "w1-1229", date: "29/12 (二)", type: "Easy", pill: "pill-easy", optKey: "easy", defaultIdx: 2, workout: "輕鬆跑（純 Zone 2 有氧打底）", target: "實測 7:09–7:56/km · HR 124–132 bpm（已完成！）" },
+          { id: "w1-1230", date: "30/12 (三)", type: "Interval", pill: "pill-interval", optKey: "interval", defaultIdx: 1, workout: "熱身 0.98k ＋ 間歇主課表 5.06k（移動時間 22:34）", target: "實測最高速 29.4 km/h（已完成！）" },
+          { id: "w1-0101", date: "1/1 (五)", type: "Tempo", pill: "pill-tempo", optKey: "tempo", defaultIdx: 2, workout: "熱身 1.27k ＋ Tempo 主課表 ＋ 緩和 1.01k", target: "實測 5:02/km · HR 149 bpm（已完成！）" },
+          { id: "w1-0103", date: "3/1 (日)", type: "LSD", pill: "pill-lsd", optKey: "lsd", defaultIdx: 1, workout: "Zone 2 有氧長距離（平路為主，專注穩心率）", target: "6:45–7:20/km · HR 132–145 bpm" }
         ]
       },
       {
@@ -2721,28 +2671,12 @@
     function loadPlanChecks() {
       const defaults = { "w1-1229": true, "w1-1230": true, "w1-0101": true };
       try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-        return Object.assign({}, defaults, saved);
-      } catch {
-        return defaults;
-      }
+        return Object.assign({}, defaults, JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"));
+      } catch { return defaults; }
     }
-
-    function savePlanChecks(obj) {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch {}
-    }
-
-    function loadPlanDists() {
-      try {
-        return JSON.parse(localStorage.getItem(DIST_STORAGE_KEY) || "{}");
-      } catch {
-        return {};
-      }
-    }
-
-    function savePlanDists(obj) {
-      try { localStorage.setItem(DIST_STORAGE_KEY, JSON.stringify(obj)); } catch {}
-    }
+    function savePlanChecks(obj) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch {} }
+    function loadPlanDists() { try { return JSON.parse(localStorage.getItem(DIST_STORAGE_KEY) || "{}"); } catch { return {}; } }
+    function savePlanDists(obj) { try { localStorage.setItem(DIST_STORAGE_KEY, JSON.stringify(obj)); } catch {} }
 
     function getSelectedIdx(item, dists) {
       const opts = DIST_OPTIONS[item.optKey];
@@ -2756,19 +2690,16 @@
       savePlanDists(dists);
       renderJanPlan();
     }
-
     function resetPlanDistances() {
       try { localStorage.removeItem(DIST_STORAGE_KEY); } catch {}
       renderJanPlan();
     }
-
     function togglePlanItem(id) {
       const checks = loadPlanChecks();
       checks[id] = !checks[id];
       savePlanChecks(checks);
       renderJanPlan();
     }
-
     function filterPlan(week, btnEl) {
       currentPlanFilter = week;
       if (btnEl) {
@@ -2782,18 +2713,12 @@
       const checks = loadPlanChecks();
       const dists = loadPlanDists();
 
-      let totalItems = 0, doneItems = 0;
-      let totalPlannedKm = 0, totalDoneKm = 0;
-
+      let totalItems = 0, doneItems = 0, totalPlannedKm = 0, totalDoneKm = 0;
       JAN_PLAN.forEach(w => w.items.forEach(it => {
-        const opts = DIST_OPTIONS[it.optKey];
-        const km = opts[getSelectedIdx(it, dists)].km;
+        const km = DIST_OPTIONS[it.optKey][getSelectedIdx(it, dists)].km;
         totalItems++;
         totalPlannedKm += km;
-        if (checks[it.id]) {
-          doneItems++;
-          totalDoneKm += km;
-        }
+        if (checks[it.id]) { doneItems++; totalDoneKm += km; }
       }));
 
       const pct = Math.round((doneItems / totalItems) * 100);
@@ -2801,10 +2726,8 @@
       document.getElementById("planBarFill").style.width = `${pct}%`;
       document.getElementById("planTotalKmText").textContent = `計畫總跑量：${totalPlannedKm.toFixed(1)} km ｜ 已完成：${totalDoneKm.toFixed(1)} km`;
 
-      const container = document.getElementById("janPlanContainer");
       const weeksToShow = currentPlanFilter === "ALL" ? JAN_PLAN : JAN_PLAN.filter(w => w.week === currentPlanFilter);
-
-      container.innerHTML = weeksToShow.map(w => {
+      document.getElementById("janPlanContainer").innerHTML = weeksToShow.map(w => {
         let weekKm = 0, weekDoneKm = 0, weekDoneCnt = 0;
         const rowsHtml = w.items.map(it => {
           const isDone = !!checks[it.id];
@@ -2812,14 +2735,8 @@
           const selIdx = getSelectedIdx(it, dists);
           const km = opts[selIdx].km;
           weekKm += km;
-          if (isDone) {
-            weekDoneKm += km;
-            weekDoneCnt++;
-          }
-          const optionsHtml = opts.map((o, idx) =>
-            `<option value="${idx}" ${idx === selIdx ? "selected" : ""}>${o.label}</option>`
-          ).join("");
-
+          if (isDone) { weekDoneKm += km; weekDoneCnt++; }
+          const optionsHtml = opts.map((o, idx) => `<option value="${idx}" ${idx === selIdx ? "selected" : ""}>${o.label}</option>`).join("");
           return `
             <div class="plan-row ${isDone ? "completed" : ""}">
               <div><input type="checkbox" class="plan-check" ${isDone ? "checked" : ""} onchange="togglePlanItem('${it.id}')" /></div>
@@ -2827,11 +2744,7 @@
               <div><span class="type-pill ${it.pill}">${it.type}</span></div>
               <div class="plan-workout">${it.workout}</div>
               <div style="color:var(--text-muted);font-size:12.5px;">${it.target}</div>
-              <div>
-                <select class="dist-select" aria-label="選擇距離" onchange="changePlanDist('${it.id}', this.value)">
-                  ${optionsHtml}
-                </select>
-              </div>
+              <div><select class="dist-select" onchange="changePlanDist('${it.id}', this.value)">${optionsHtml}</select></div>
             </div>
           `;
         }).join("");
@@ -2852,35 +2765,269 @@
       }).join("");
     }
 
-    function fmtDM(isoDateTime, includeYear = false, includeTime = false) {
-      const [ymd, hm] = isoDateTime.split(" ");
-      const [y, m, d] = ymd.split("-").map(Number);
-      let out = includeYear ? `${d}/${m}/${y}` : `${d}/${m}`;
-      if (includeTime && hm) out += ` ${hm}`;
-      return out;
+    // --- 2. Running Progress Center (Stage Cards + Dual Charts) ---
+    let currentRunFilter = "main";
+    let paceChartInst = null;
+    let effChartInst = null;
+
+    function getThemeColors() {
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+      return {
+        text: isLight ? "#475569" : "#94a3b8",
+        grid: isLight ? "rgba(15,23,42,0.08)" : "rgba(148,163,184,0.12)"
+      };
     }
 
-    function fmtDuration(sec) {
-      const s = Math.round(sec);
-      const h = Math.floor(s / 3600);
-      const m = Math.floor((s % 3600) / 60);
-      const rem = s % 60;
-      if (h > 0) return `${h}:${String(m).padStart(2,'0')}:${String(rem).padStart(2,'0')}`;
-      return `${m}:${String(rem).padStart(2,'0')}`;
+    function buildStageComparison() {
+      const stages = [
+        { ym: "2026-10", title: "2026 年 10 月 · 重啟期" },
+        { ym: "2026-11", title: "2026 年 11 月 · 累積期" },
+        { ym: "2026-12", title: "2026 年 12 月 · 突破期" },
+        { ym: "2027-01", title: "2027 年 1 月 · SUB 50 衝刺", latest: true }
+      ];
+      document.getElementById("stageComparison").innerHTML = stages.map(st => {
+        const allM = RUN_DATA.filter(r => r.ym === st.ym);
+        const mainM = allM.filter(r => r.dist_km >= 2.0 && r.pace_sec);
+        const totalKm = allM.reduce((a, b) => a + b.dist_km, 0);
+        const avgPace = mainM.length ? mainM.reduce((a, b) => a + b.pace_sec, 0) / mainM.length : null;
+        const hrs = mainM.filter(r => r.avg_hr).map(r => r.avg_hr);
+        const avgHr = hrs.length ? hrs.reduce((a, b) => a + b, 0) / hrs.length : null;
+        const effs = mainM.filter(r => r.eff).map(r => r.eff);
+        const avgEff = effs.length ? effs.reduce((a, b) => a + b, 0) / effs.length : null;
+        const maxDist = mainM.length ? Math.max(...mainM.map(r => r.dist_km)) : 0;
+
+        return `
+          <div class="stage-card ${st.latest ? "latest" : ""}">
+            <div class="stage-month">
+              <span>${st.title}</span>
+              <span>${allM.length} 次</span>
+            </div>
+            <div class="stage-main">${totalKm.toFixed(1)} <span style="font-size:13px;font-weight:600;color:var(--text-muted)">km</span></div>
+            <div class="stage-metrics">
+              • 主課均速：<strong>${avgPace ? fmtPace(avgPace) : "--"}</strong><br/>
+              • 平均心率：<strong>${avgHr ? Math.round(avgHr) + " bpm" : "--"}</strong> ｜ 效率：<strong>${avgEff ? avgEff.toFixed(2) : "--"}</strong><br/>
+              • 單次最長：<strong>${maxDist.toFixed(2)} km</strong>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
-    function fmtPace(sec, type) {
-      if (!sec) return "--";
-      const m = Math.floor(sec / 60);
-      const s = Math.round(sec % 60);
-      const unit = type === "Rowing" ? "/500m" : "/km";
-      return `${m}:${String(s).padStart(2,'0')}${unit}`;
+    function setRunFilter(mode, btnEl) {
+      currentRunFilter = mode;
+      if (btnEl) {
+        btnEl.parentElement.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btnEl.classList.add("active");
+      }
+      buildRunningCharts();
     }
 
-    // --- 1. Calendar Heatmap (2026-01-01 to 2027-01-03) ---
+    function getFilteredRuns() {
+      const valid = RUN_DATA.filter(r => r.pace_sec);
+      if (currentRunFilter === "main") return valid.filter(r => r.dist_km >= 2.0);
+      if (currentRunFilter === "fast") return valid.filter(r => r.dist_km >= 2.0 && r.pace_sec < 345);
+      if (currentRunFilter === "easy") return valid.filter(r => r.dist_km >= 2.0 && r.pace_sec >= 345);
+      return valid;
+    }
+
+    function buildRunningCharts() {
+      const runs = getFilteredRuns();
+      const labels = runs.map(r => fmtDM(r.date));
+      const pacesMin = runs.map(r => +(r.pace_sec / 60).toFixed(2));
+      const dists = runs.map(r => r.dist_km);
+      const pointColors = runs.map(r => classifyRun(r).color);
+      const tc = getThemeColors();
+
+      // Custom plugin to draw SUB 50 (5:00) & SUB 45 (4:30) horizontal target lines
+      const goalLinesPlugin = {
+        id: "goalLines",
+        afterDatasetsDraw(chart) {
+          const { ctx, chartArea: { left, right }, scales: { yPace } } = chart;
+          if (!yPace) return;
+          const drawLine = (val, color, text) => {
+            const y = yPace.getPixelForValue(val);
+            if (y < chart.chartArea.top || y > chart.chartArea.bottom) return;
+            ctx.save();
+            ctx.beginPath();
+            ctx.setLineDash([6, 4]);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1.5;
+            ctx.moveTo(left, y);
+            ctx.lineTo(right, y);
+            ctx.stroke();
+            ctx.fillStyle = color;
+            ctx.font = "700 11px sans-serif";
+            ctx.fillText(text, left + 6, y - 5);
+            ctx.restore();
+          };
+          drawLine(5.0, "#38bdf8", "SUB 50 目標線 (5:00/km)");
+          drawLine(4.5, "rgba(251, 146, 60, 0.85)", "SUB 45 目標線 (4:30/km)");
+        }
+      };
+
+      if (paceChartInst) paceChartInst.destroy();
+      paceChartInst = new Chart(document.getElementById("paceChart"), {
+        data: {
+          labels,
+          datasets: [
+            {
+              type: "bar",
+              label: "距離 (km)",
+              data: dists,
+              backgroundColor: "rgba(56, 189, 248, 0.16)",
+              borderColor: "rgba(56, 189, 248, 0.35)",
+              borderWidth: 1,
+              borderRadius: 4,
+              yAxisID: "yDist",
+              maxBarThickness: 22
+            },
+            {
+              type: "line",
+              label: "平均配速",
+              data: pacesMin,
+              borderColor: "#94a3b8",
+              borderWidth: 2,
+              tension: 0.2,
+              pointRadius: runs.map(r => r.date.startsWith("2027") ? 7.5 : 5.5),
+              pointBackgroundColor: pointColors,
+              pointBorderColor: "#0b1120",
+              pointBorderWidth: 1.5,
+              yAxisID: "yPace"
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: items => {
+                  const r = runs[items[0].dataIndex];
+                  return `${fmtDM(r.date, true, true)}（${classifyRun(r).label}）`;
+                },
+                label: ctx => {
+                  const r = runs[ctx.dataIndex];
+                  if (ctx.datasetIndex === 0) return ` 距離：${r.dist_km.toFixed(2)} km · 時長 ${fmtDuration(r.duration_sec)}`;
+                  return ` 配速：${fmtPace(r.pace_sec)}${r.avg_hr ? ` · 心率 ${r.avg_hr} bpm` : ""}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { ticks: { color: tc.text, maxRotation: 45 }, grid: { display: false } },
+            yPace: {
+              type: "linear",
+              position: "left",
+              reverse: true,
+              min: 3.7,
+              max: 9.0,
+              ticks: {
+                color: "#38bdf8",
+                callback: v => `${Math.floor(v)}:${String(Math.round((v % 1)*60)).padStart(2,'0')}`
+              },
+              grid: { color: tc.grid },
+              title: { display: true, text: "配速 (越上方越快)", color: "#38bdf8" }
+            },
+            yDist: {
+              type: "linear",
+              position: "right",
+              min: 0,
+              max: 12,
+              ticks: { color: tc.text },
+              grid: { display: false },
+              title: { display: true, text: "距離 (km)", color: tc.text }
+            }
+          }
+        },
+        plugins: [goalLinesPlugin]
+      });
+
+      // Chart 2: Aerobic Efficiency & HR
+      const effRuns = runs.filter(r => r.eff && r.avg_hr);
+      const effLabels = effRuns.map(r => fmtDM(r.date));
+      const effVals = effRuns.map(r => r.eff);
+      const hrVals = effRuns.map(r => r.avg_hr);
+
+      if (effChartInst) effChartInst.destroy();
+      effChartInst = new Chart(document.getElementById("efficiencyChart"), {
+        type: "line",
+        data: {
+          labels: effLabels,
+          datasets: [
+            {
+              label: "有氧效率指數 (m/拍)",
+              data: effVals,
+              borderColor: "#2dd4bf",
+              backgroundColor: "rgba(45, 212, 191, 0.14)",
+              fill: true,
+              tension: 0.25,
+              borderWidth: 2.5,
+              pointRadius: effRuns.map(r => r.date.startsWith("2027") ? 7 : 4.5),
+              pointBackgroundColor: effRuns.map(r => r.date.startsWith("2027") ? "#4ade80" : "#2dd4bf"),
+              yAxisID: "yEff"
+            },
+            {
+              label: "平均心率 (bpm)",
+              data: hrVals,
+              borderColor: "#f43f5e",
+              borderDash: [5, 4],
+              borderWidth: 1.8,
+              tension: 0.25,
+              pointRadius: 3.5,
+              yAxisID: "yHR"
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: items => {
+                  const r = effRuns[items[0].dataIndex];
+                  return `${fmtDM(r.date, true)} · ${r.dist_km.toFixed(2)} km @ ${fmtPace(r.pace_sec)}`;
+                },
+                label: ctx => {
+                  const r = effRuns[ctx.dataIndex];
+                  if (ctx.datasetIndex === 0) return ` 有氧效率：${r.eff.toFixed(2)} m/拍（越高代表越省力）`;
+                  return ` 平均心率：${r.avg_hr} bpm（最高 ${r.max_hr || "--"}）`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { ticks: { color: tc.text, maxRotation: 45 }, grid: { display: false } },
+            yEff: {
+              type: "linear",
+              position: "left",
+              ticks: { color: "#2dd4bf" },
+              grid: { color: tc.grid },
+              title: { display: true, text: "效率指數 (越高越強)", color: "#2dd4bf" }
+            },
+            yHR: {
+              type: "linear",
+              position: "right",
+              min: 115,
+              max: 185,
+              ticks: { color: "#f43f5e" },
+              grid: { display: false },
+              title: { display: true, text: "心率 (bpm)", color: "#f43f5e" }
+            }
+          }
+        }
+      });
+    }
+
+    // --- 3. Running Heatmap (2026-04-01 to 2027-01-03) ---
     function buildHeatmap() {
       const byDay = {};
-      RAW_DATA.forEach(r => {
+      RUN_DATA.forEach(r => {
         const d = r.date.slice(0, 10);
         if (!byDay[d]) byDay[d] = [];
         byDay[d].push(r);
@@ -2891,7 +3038,7 @@
       grid.innerHTML = "";
       monthsEl.innerHTML = "";
 
-      const start = new Date(2026, 0, 1);
+      const start = new Date(2026, 3, 1); // Apr 1, 2026
       const startDow = (start.getDay() + 6) % 7;
       const end = new Date(2027, 0, 3);
 
@@ -2902,8 +3049,7 @@
       }
 
       const monthCols = {};
-      let colIdx = 0;
-      let cellIdx = startDow;
+      let colIdx = 0, cellIdx = startDow;
       const tooltip = document.getElementById("tooltip");
 
       for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
@@ -2917,26 +3063,18 @@
         cell.className = "hm-cell" + (list.length ? " has-data" : "");
 
         if (list.length) {
-          const types = [...new Set(list.map(x => x.type))];
-          if (types.length > 1 || list.length >= 2) {
-            cell.style.background = types.length > 1 ? "#f43f5e" : SPORT_COLORS[types[0]];
-            if (list.length >= 2 && types.length === 1) {
-              cell.style.boxShadow = `0 0 0 1.5px #f43f5e inset`;
-            }
-          } else {
-            cell.style.background = SPORT_COLORS[types[0]];
-          }
           const totalDist = list.reduce((a, b) => a + b.dist_km, 0);
           const totalDur = list.reduce((a, b) => a + b.duration_sec, 0);
-          const totalCal = list.reduce((a, b) => a + (b.calories || 0), 0);
+          if (totalDist >= 10) cell.style.background = "#2dd4bf";
+          else if (totalDist >= 7) cell.style.background = "#38bdf8";
+          else if (totalDist >= 4) cell.style.background = "rgba(56,189,248,0.68)";
+          else cell.style.background = "rgba(56,189,248,0.35)";
 
           cell.addEventListener("mousemove", e => {
             tooltip.innerHTML = `
-              <div style="font-weight:700;margin-bottom:4px;">${fmtDM(iso, true)}（共 ${list.length} 次）</div>
-              ${list.map(x => `<div>• ${SPORT_LABELS[x.type]}：<strong>${x.dist_km.toFixed(2)} km</strong> · ${fmtDuration(x.duration_sec)}</div>`).join("")}
-              <div style="margin-top:5px;padding-top:5px;border-top:1px solid rgba(255,255,255,0.15);color:#cbd5e1;font-size:11.5px;">
-                合計 ${totalDist.toFixed(2)} km · ${fmtDuration(totalDur)}${totalCal ? ` · ${totalCal} kcal` : ""}
-              </div>
+              <div style="font-weight:700;margin-bottom:4px;">${fmtDM(iso, true)}（共 ${list.length} 段 · ${totalDist.toFixed(2)} km）</div>
+              ${list.map(x => `<div>• ${x.dist_km.toFixed(2)} km @ <strong>${fmtPace(x.pace_sec)}</strong>${x.avg_hr ? ` · HR ${x.avg_hr}` : ""}</div>`).join("")}
+              <div style="margin-top:4px;color:#cbd5e1;font-size:11.5px;">總時間 ${fmtDuration(totalDur)}</div>
             `;
             tooltip.style.opacity = 1;
             tooltip.style.left = Math.min(e.clientX + 14, window.innerWidth - 290) + "px";
@@ -2952,11 +3090,11 @@
           });
           cell.addEventListener("mouseleave", () => { tooltip.style.opacity = 0; });
         }
-
         grid.appendChild(cell);
         cellIdx++;
       }
 
+      monthsEl.style.gridTemplateColumns = `repeat(${colIdx + 1}, 15px)`;
       for (let c = 0; c <= colIdx; c++) {
         const sp = document.createElement("span");
         sp.textContent = monthCols[c] || "";
@@ -2964,274 +3102,7 @@
       }
     }
 
-    // --- 2. Monthly Chart (2026-03 to 2027-01) ---
-    let monthlyChartInstance = null;
-    let currentMonthlyMetric = "dist";
-    const MONTH_KEYS = ["2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12","2027-01"];
-    const MONTH_LABELS = ["26/3月","4月","5月","6月","7月","8月","9月","10月","11月","12月","27/1月"];
-
-    function getThemeColors() {
-      const isLight = document.documentElement.getAttribute("data-theme") === "light";
-      return {
-        text: isLight ? "#475569" : "#94a3b8",
-        grid: isLight ? "rgba(15,23,42,0.07)" : "rgba(148,163,184,0.12)"
-      };
-    }
-
-    function updateMonthlyChart(metric, btnEl) {
-      currentMonthlyMetric = metric;
-      if (btnEl) {
-        btnEl.parentElement.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btnEl.classList.add("active");
-      }
-      const types = ["Rowing", "Running", "Trail Running", "Hiking"];
-      const tc = getThemeColors();
-
-      const datasets = types.map(t => {
-        const data = MONTH_KEYS.map(ym => {
-          const rows = RAW_DATA.filter(r => r.ym === ym && r.type === t);
-          if (metric === "dist") return +rows.reduce((a, b) => a + b.dist_km, 0).toFixed(2);
-          if (metric === "dur") return +(rows.reduce((a, b) => a + b.duration_sec, 0) / 3600).toFixed(2);
-          if (metric === "cal") return rows.reduce((a, b) => a + (b.calories || 0), 0);
-          return rows.length;
-        });
-        return {
-          label: SPORT_LABELS[t],
-          data,
-          backgroundColor: SPORT_COLORS[t],
-          borderRadius: 5,
-          maxBarThickness: 34
-        };
-      });
-
-      const unitMap = { dist: "km", dur: "小時", cal: "kcal", count: "次" };
-
-      if (monthlyChartInstance) monthlyChartInstance.destroy();
-      monthlyChartInstance = new Chart(document.getElementById("monthlyChart"), {
-        type: "bar",
-        data: { labels: MONTH_LABELS, datasets },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: { mode: "index", intersect: false },
-          plugins: {
-            legend: { position: "bottom", labels: { color: tc.text, boxWidth: 12, padding: 14 } },
-            tooltip: {
-              callbacks: {
-                footer: items => {
-                  const sum = items.reduce((a, b) => a + b.parsed.y, 0);
-                  return `當月合計：${metric === "count" || metric === "cal" ? Math.round(sum).toLocaleString() : sum.toFixed(2)} ${unitMap[metric]}`;
-                }
-              }
-            }
-          },
-          scales: {
-            x: { stacked: true, ticks: { color: tc.text }, grid: { display: false } },
-            y: { stacked: true, ticks: { color: tc.text }, grid: { color: tc.grid }, title: { display: true, text: unitMap[metric], color: tc.text } }
-          }
-        }
-      });
-    }
-
-    // --- 3. Activity Mix Donut ---
-    let mixChartInstance = null;
-    let currentMixMetric = "dist";
-
-    function updateMixChart(metric, btnEl) {
-      currentMixMetric = metric;
-      if (btnEl) {
-        btnEl.parentElement.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btnEl.classList.add("active");
-      }
-      const types = ["Rowing", "Running", "Trail Running", "Hiking"];
-      const unitMap = { dist: "km", dur: "hr", cal: "kcal", count: "次" };
-      const values = types.map(t => {
-        const rows = RAW_DATA.filter(r => r.type === t);
-        if (metric === "dist") return +rows.reduce((a, b) => a + b.dist_km, 0).toFixed(2);
-        if (metric === "dur") return +(rows.reduce((a, b) => a + b.duration_sec, 0) / 3600).toFixed(2);
-        if (metric === "cal") return rows.reduce((a, b) => a + (b.calories || 0), 0);
-        return rows.length;
-      });
-      const total = values.reduce((a, b) => a + b, 0);
-
-      if (mixChartInstance) mixChartInstance.destroy();
-      mixChartInstance = new Chart(document.getElementById("mixChart"), {
-        type: "doughnut",
-        data: {
-          labels: types.map(t => SPORT_LABELS[t]),
-          datasets: [{
-            data: values,
-            backgroundColor: types.map(t => SPORT_COLORS[t]),
-            borderWidth: 0,
-            hoverOffset: 8
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          cutout: "66%",
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              callbacks: {
-                label: ctx => {
-                  const pct = ((ctx.parsed / total) * 100).toFixed(1);
-                  const val = (metric === "cal" || metric === "count") ? ctx.parsed.toLocaleString() : ctx.parsed.toFixed(1);
-                  return ` ${ctx.label}: ${val} ${unitMap[metric]} (${pct}%)`;
-                }
-              }
-            }
-          }
-        }
-      });
-
-      const listEl = document.getElementById("sportBreakdown");
-      listEl.innerHTML = types.map((t, i) => {
-        const pct = ((values[i] / total) * 100).toFixed(1);
-        const val = (metric === "cal" || metric === "count") ? values[i].toLocaleString() : values[i].toFixed(1);
-        return `
-          <div class="sport-row">
-            <div class="sport-left">
-              <span class="legend-dot" style="background:${SPORT_COLORS[t]}"></span>
-              ${SPORT_LABELS[t]}
-            </div>
-            <div class="sport-right">
-              <strong>${val} ${unitMap[metric]}</strong>
-              <small>${pct}%</small>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    // --- 4. Running Progression Chart ---
-    let runningChartInstance = null;
-
-    function buildRunningChart() {
-      const runs = RAW_DATA.filter(r => r.type === "Running" && r.pace_sec);
-      const labels = runs.map(r => fmtDM(r.date));
-      const pacesMin = runs.map(r => +(r.pace_sec / 60).toFixed(2));
-      const hrs = runs.map(r => r.avg_hr);
-      const radii = runs.map(r => Math.max(4, Math.min(11, r.dist_km * 1.15)));
-      const tc = getThemeColors();
-
-      if (runningChartInstance) runningChartInstance.destroy();
-      runningChartInstance = new Chart(document.getElementById("runningChart"), {
-        type: "line",
-        data: {
-          labels,
-          datasets: [
-            {
-              label: "平均配速 (min/km)",
-              data: pacesMin,
-              borderColor: "#38bdf8",
-              backgroundColor: "rgba(56, 189, 248, 0.15)",
-              yAxisID: "yPace",
-              tension: 0.25,
-              pointRadius: radii,
-              pointBackgroundColor: runs.map(r => r.date.startsWith("2027") ? "#4ade80" : "#38bdf8"),
-              borderWidth: 2.2
-            },
-            {
-              label: "平均心率 (bpm)",
-              data: hrs,
-              borderColor: "#f43f5e",
-              backgroundColor: "rgba(244, 63, 94, 0.1)",
-              yAxisID: "yHR",
-              tension: 0.25,
-              borderDash: [5, 4],
-              pointRadius: 3.5,
-              borderWidth: 2,
-              spanGaps: true
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: { mode: "index", intersect: false },
-          plugins: {
-            legend: { position: "bottom", labels: { color: tc.text, boxWidth: 12 } },
-            tooltip: {
-              callbacks: {
-                title: items => {
-                  const r = runs[items[0].dataIndex];
-                  return `${fmtDM(r.date, true, true)} · ${r.dist_km.toFixed(2)} km`;
-                },
-                label: ctx => {
-                  const r = runs[ctx.dataIndex];
-                  if (ctx.datasetIndex === 0) return ` 配速：${fmtPace(r.pace_sec, "Running")}`;
-                  return r.avg_hr ? ` 平均心率：${r.avg_hr} bpm (最高 ${r.max_hr})` : " 心率：無紀錄";
-                }
-              }
-            }
-          },
-          scales: {
-            x: { ticks: { color: tc.text, maxRotation: 45, autoSkip: true, maxTicksLimit: 12 }, grid: { display: false } },
-            yPace: {
-              type: "linear",
-              position: "left",
-              reverse: true,
-              min: 3.5,
-              max: 11,
-              ticks: {
-                color: "#38bdf8",
-                callback: v => `${Math.floor(v)}:${String(Math.round((v % 1)*60)).padStart(2,'0')}`
-              },
-              grid: { color: tc.grid },
-              title: { display: true, text: "配速 (越上方越快)", color: "#38bdf8" }
-            },
-            yHR: {
-              type: "linear",
-              position: "right",
-              min: 110,
-              max: 190,
-              ticks: { color: "#f43f5e" },
-              grid: { display: false },
-              title: { display: true, text: "心率 (bpm)", color: "#f43f5e" }
-            }
-          }
-        }
-      });
-    }
-
-    // --- 5. Weekday x Time-of-Day Matrix ---
-    function buildTimeMatrix() {
-      const days = ["週一", "週二", "週三", "週四", "週五", "週六", "週日"];
-      const slots = [
-        { label: "早晨 06–11", min: 6, max: 11 },
-        { label: "午間 12–16", min: 12, max: 16 },
-        { label: "傍晚 17–19", min: 17, max: 19 },
-        { label: "夜間 20–23", min: 20, max: 23 }
-      ];
-      const counts = slots.map(() => Array(7).fill(0));
-      let maxVal = 1;
-
-      RAW_DATA.forEach(r => {
-        const sIdx = slots.findIndex(s => r.hour >= s.min && r.hour <= s.max);
-        if (sIdx >= 0) {
-          counts[sIdx][r.day_of_week]++;
-          if (counts[sIdx][r.day_of_week] > maxVal) maxVal = counts[sIdx][r.day_of_week];
-        }
-      });
-
-      let html = `<table class="matrix-table"><thead><tr><th>時段 \\ 星期</th>${days.map(d => `<th>${d}</th>`).join("")}</tr></thead><tbody>`;
-      slots.forEach((s, si) => {
-        html += `<tr><th style="text-align:left;white-space:nowrap;">${s.label}</th>`;
-        for (let di = 0; di < 7; di++) {
-          const v = counts[si][di];
-          const alpha = v === 0 ? 0.06 : 0.22 + (v / maxVal) * 0.72;
-          const bg = v === 0 ? "var(--bg-subtle)" : `rgba(45, 212, 191, ${alpha.toFixed(2)})`;
-          const color = v / maxVal > 0.55 ? "#042f2e" : (v === 0 ? "var(--text-dim)" : "var(--text)");
-          html += `<td><div class="matrix-cell" style="background:${bg};color:${color};display:flex;align-items:center;justify-content:center;">${v || "·"}</div></td>`;
-        }
-        html += `</tr>`;
-      });
-      html += `</tbody></table>`;
-      document.getElementById("timeMatrix").innerHTML = html;
-    }
-
-    // --- 6. Activity Table ---
+    // --- 4. Activity Table ---
     let sortKey = "date";
     let sortAsc = false;
 
@@ -3242,12 +3113,12 @@
     }
 
     function renderTable() {
-      const fType = document.getElementById("filterType").value;
+      const scope = document.getElementById("filterScope").value;
       const fMonth = document.getElementById("filterMonth").value;
       const q = document.getElementById("searchBox").value.trim().toLowerCase();
 
-      let rows = RAW_DATA.filter(r => {
-        if (fType !== "ALL" && r.type !== fType) return false;
+      let base = scope === "ALL_SPORTS" ? RAW_DATA : (scope === "RUN_MAIN" ? RUN_DATA.filter(r => r.dist_km >= 2.0) : RUN_DATA);
+      let rows = base.filter(r => {
         if (fMonth !== "ALL" && r.ym !== fMonth) return false;
         if (q && !(r.date.toLowerCase().includes(q) || fmtDM(r.date, true, true).toLowerCase().includes(q) || r.type.toLowerCase().includes(q) || (r.note || "").toLowerCase().includes(q))) return false;
         return true;
@@ -3261,46 +3132,41 @@
         return sortAsc ? va - vb : vb - va;
       });
 
-      document.getElementById("tableCount").textContent = `顯示 ${rows.length} / ${RAW_DATA.length} 筆紀錄`;
+      document.getElementById("tableCount").textContent = `顯示 ${rows.length} 筆紀錄`;
 
-      const tbody = document.getElementById("tableBody");
-      tbody.innerHTML = rows.map(r => {
-        const badgeClass = r.type === "Trail Running" ? "badge-Trail" : `badge-${r.type}`;
+      document.getElementById("tableBody").innerHTML = rows.map(r => {
+        const cls = classifyRun(r);
         const hrText = r.avg_hr ? `${r.avg_hr} / ${r.max_hr || "--"}` : "--";
         return `
           <tr>
             <td>${fmtDM(r.date, true, true)}</td>
-            <td><span class="badge ${badgeClass}">${SPORT_LABELS[r.type]}</span></td>
+            <td><span class="badge ${cls.cls}">${cls.label}</span></td>
             <td><strong>${r.dist_km.toFixed(2)}</strong></td>
             <td>${fmtDuration(r.duration_sec)}</td>
-            <td>${fmtPace(r.pace_sec, r.type)}</td>
-            <td>${r.calories ? r.calories.toLocaleString() : "--"}</td>
+            <td><strong>${fmtPace(r.pace_sec, r.type)}</strong></td>
             <td>${hrText}</td>
-            <td>${r.ascent_m ? r.ascent_m.toLocaleString() : "--"}</td>
+            <td>${r.cadence ? r.cadence + " spm" : "--"}</td>
+            <td>${r.eff ? `<strong style="color:var(--accent-row)">${r.eff.toFixed(2)}</strong>` : "--"}</td>
             <td>${r.note ? `<span class="note-pill">${r.note}</span>` : ""}</td>
           </tr>
         `;
       }).join("");
     }
 
-    // --- Theme Toggle ---
     function toggleTheme() {
       const root = document.documentElement;
       const isDark = root.getAttribute("data-theme") === "dark";
       root.setAttribute("data-theme", isDark ? "light" : "dark");
-      document.getElementById("themeToggle").textContent = isDark ? "🌙 切換深色模式" : "☀️ 切換淺色模式";
-      updateMonthlyChart(currentMonthlyMetric);
-      updateMixChart(currentMixMetric);
-      buildRunningChart();
+      document.getElementById("themeToggle").textContent = isDark ? "🌙 深色模式" : "☀️ 淺色模式";
+      buildRunningCharts();
     }
 
     // Init
+    buildRunningKpis();
     renderJanPlan();
+    buildStageComparison();
+    buildRunningCharts();
     buildHeatmap();
-    updateMonthlyChart("dist");
-    updateMixChart("dist");
-    buildRunningChart();
-    buildTimeMatrix();
     renderTable();
   </script>
 </body>
